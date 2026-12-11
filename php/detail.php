@@ -19,6 +19,7 @@
 	require_once __DIR__ . '/detailClassement.php';
 	require_once __DIR__ . '/detailFiliere.php';
 	require_once __DIR__ . '/detailSpecialite.php';
+	require_once __DIR__ . '/accessibilite.php';
 
 	// nom de l'école tel qu'il figure dans la table Note (libellé propre au concours)
 	$ecoleFiltre = str_replace("\\'", "'", remettreEsperluete($ecole));
@@ -151,6 +152,9 @@
 			if ($contexteFiche !== '') {
 				echo "<p class='fiche-contexte text-center mb-3'>" . escapeHtml($contexteFiche) . "</p>";
 			}
+			// Voies de recrutement de l'école, avec le rang médian et le dernier intégré de chacune
+			// (affiché seulement si l'école recrute par au moins deux filières).
+			afficherComparaisonFilieres($db, $ecoleCanonique);
 			// Le label « Filière » est en ligne avec les boutons (et non au-dessus)
 			// pour réduire l'empilement vertical de l'en-tête de l'onglet.
 			echo "<div class='d-flex flex-wrap align-items-center justify-content-center gap-2 mb-3'>";
