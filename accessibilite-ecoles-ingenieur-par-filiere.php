@@ -146,7 +146,7 @@
 				<li><strong>Rang médian des intégrés</strong> : le rang du candidat médian parmi les admis, avec le nombre d'inscrits du concours et le pourcentage. « 200<sup>e</sup> sur 4&nbsp;000 (5&nbsp;%) » veut dire que la moitié des admis étaient classés mieux que le 200<sup>e</sup> d'un concours de 4&nbsp;000 inscrits. <strong>Plus le pourcentage est bas, plus l'école est difficile d'accès.</strong></li>
 				<li><strong>Dernier intégré</strong> : même chose avec le dernier candidat admis. Il indique jusqu'où l'on peut descendre pour entrer, mais il est sensible aux désistements et tous les concours ne le publient pas : il n'est affiché que s'il est connu pour au moins 90&nbsp;% des intégrés de l'école.</li>
 				<li><strong>Classement</strong> : par défaut sur le dernier intégré (sur le rang médian s'il n'est pas publié pour ce concours). Les boutons &darr; permettent de choisir le critère ; un second clic inverse l'ordre. Les valeurs égales partagent le même rang.</li>
-				<li><strong>Intégrés</strong> : nombre d'admis pris en compte sur la période. Une école de moins de <?php echo INTEGRES_MINIMUM; ?> intégrés n'est pas affichée, car sa médiane serait trop instable. Quand une école recrute par plusieurs formations du même concours, les valeurs sont moyennées en pondérant par les intégrés.</li>
+				<li><strong>Intégrés</strong> : nombre d'admis (une moyenne par an quand toutes les années sont choisies). Une école de moins de <?php echo INTEGRES_MINIMUM; ?> intégrés n'est pas affichée, car sa médiane serait trop instable. Quand une école recrute par plusieurs formations du même concours, les valeurs sont moyennées en pondérant par les intégrés.</li>
 				<li><strong>Astérisque</strong> (*) : pour les ENS, les classés portent sur les candidats fonctionnarisables alors que les inscrits portent sur tous les candidats ; le pourcentage est à interpréter avec prudence.</li>
 			</ul>
 
@@ -198,7 +198,7 @@
 			</div>
 			<div class="col-auto">
 				<label for="an" class="form-label mb-0">Année du concours</label>
-				<select id="an" name="an" class="form-select" onchange="this.form.concours.value=''; this.form.submit()">
+				<select id="an" name="an" class="form-select" onchange="this.form.submit()">
 				<?php
 					foreach ($allowed_years as $annee) {
 						$texte = ($annee === "toutes") ? "Toutes les années" : $annee;
@@ -293,7 +293,9 @@
 				});
 			}
 			$cleTri = ($triDefaut === 'dernier') ? 'RatioDernier' : 'RatioMedian';
-			$idTableau = '"#tableau-accessibilite","rang;école;rang médian des intégrés;dernier intégré;intégrés"';
+			// sur toutes les années, les intégrés sont ramenés à une moyenne par an
+			$libelleIntegres = ($an === "toutes") ? "Intégrés par an" : "Intégrés";
+			$idTableau = '"#tableau-accessibilite","rang;école;rang médian des intégrés;dernier intégré;' . ($an === "toutes" ? "intégrés par an" : "intégrés") . '"';
 
 			echo "<div class='alert alert-secondary py-2'>Rangs rapportés aux inscrits du concours <strong>« " . escapeHtml($concoursChoisi) . " »</strong>. "
 				. "Ces pourcentages ne se comparent <strong>qu'entre écoles de ce concours</strong>, et ne sont pas une probabilité d'admission. Les écoles voisines se chevauchent : un petit écart n'est pas significatif.</div>";
@@ -307,7 +309,7 @@
 			echo "<th>&nbsp;Ecole&nbsp;</th>";
 			echo "<th>&nbsp;<button type='button' class='btn btn-secondary btn-sm' data-tri='mediane' title='Trier par rang médian' onclick='trierAccessibilite(this)'>&darr;</button>&nbsp;&nbsp;Rang médian des intégrés&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Rang du candidat médian parmi les intégrés, nombre d&apos;inscrits du concours et pourcentage. Plus le pourcentage est bas, plus l&apos;école est difficile d&apos;accès.'></i></th>";
 			echo "<th>&nbsp;<button type='button' class='btn btn-secondary btn-sm' data-tri='dernier' title='Trier par dernier intégré' onclick='trierAccessibilite(this)'>&darr;</button>&nbsp;&nbsp;Dernier intégré&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Rang du dernier candidat admis, même présentation. Indique jusqu&apos;où l&apos;on peut descendre pour entrer, mais il est sensible aux désistements. Vide s&apos;il n&apos;est pas publié pour au moins 90 % des intégrés.'></i></th>";
-			echo "<th>&nbsp;Intégrés&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Nombre d&apos;intégrés pris en compte sur la période. Moins de " . INTEGRES_MINIMUM . " : l&apos;école n&apos;est pas affichée ; moins de 5 : valeur fragile.'></i></th>";
+			echo "<th>&nbsp;" . $libelleIntegres . "&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Nombre d&apos;intégrés (moyenne par année sur toutes les années). Sur la période, moins de " . INTEGRES_MINIMUM . " : l&apos;école n&apos;est pas affichée ; moins de 5 : valeur fragile.'></i></th>";
 			echo "</tr></thead><tbody>";
 
 			$rang = 0;
@@ -332,7 +334,7 @@
 				echo "<td style='padding-left:10px'><a href='" . $urlDetail . "'><strong>" . escapeHtml($nomEcole) . "</strong></a>" . (estEns($nomEcole) ? " *" : "") . "</td>";
 				echo "<td style='text-align:right; white-space:nowrap'>" . formaterRangSurInscrits($ligne['RangMedianMoyen'], $ligne['InscritsMoyen'], $ligne['RatioMedian']) . "&nbsp;</td>";
 				echo "<td style='text-align:right; white-space:nowrap'>" . formaterRangSurInscrits($ligne['RangDernierMoyen'], $ligne['InscritsMoyen'], $ligne['RatioDernier']) . "&nbsp;</td>";
-				echo "<td style='text-align:center" . ($fragile ? "; color:#888" : "") . "'>" . (int) $ligne['Integres'] . "</td>";
+				echo "<td style='text-align:center" . ($fragile ? "; color:#888" : "") . "'>" . moyenneParAn($ligne['Integres'], $ligne['Annees']) . "</td>";
 				echo "</tr>";
 			}
 			echo "</tbody></table>";

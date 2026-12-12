@@ -58,6 +58,7 @@ function sqlColonnesMesures(): string {
 	$dernierValide = "n.Dernier > 0 AND n.Dernier >= n.RangMedian";
 	$couverture = "SUM(CASE WHEN " . $dernierValide . " THEN n.Integre END) >= " . nombreSql(COUVERTURE_DERNIER_MINIMUM) . " * SUM(n.Integre)";
 	return "SUM(n.Integre) AS Integres,
+				COUNT(DISTINCT n.An) AS Annees,
 				SUM(n.Integre * n.Inscrit) / SUM(n.Integre) AS InscritsMoyen,
 				SUM(n.Integre * n.RangMedian) / SUM(n.Integre) AS RangMedianMoyen,
 				100 * SUM(n.Integre * n.RangMedian / n.Inscrit) / SUM(n.Integre) AS RatioMedian,
@@ -82,6 +83,11 @@ function formaterRangSurInscrits($rang, $inscrits, $ratio): string {
 	if ($rang === null || $ratio === null) return '';
 	return "<strong>" . formaterRang($rang) . "</strong> sur " . str_replace(' ', '&nbsp;', formater(round((float) $inscrits), 0))
 		. "&nbsp;<span class='text-secondary'>(" . formater((float) $ratio, 1) . "&nbsp;%)</span>";
+}
+
+/** Total sur plusieurs années ramené à une année. */
+function moyenneParAn($total, $annees): int {
+	return (int) round((float) $total / max(1, (int) $annees));
 }
 
 /**
@@ -120,23 +126,24 @@ function afficherComparaisonFilieres(PDO $db, string $ecoleCanonique): void {
 	// une comparaison n'a de sens qu'avec au moins deux filières
 	if (count($lignes) < 2) return;
 
-	echo "<section class='comparaison-filieres mb-4' aria-labelledby='titre-comparaison-filieres'>";
+	echo "<section class='comparaison-filieres card card-body shadow-sm mb-5' aria-labelledby='titre-comparaison-filieres'>";
 	echo "<h2 class='h6 text-center' id='titre-comparaison-filieres'>Par quelles filières l'école recrute-t-elle ?</h2>";
-	echo "<div class='table-responsive'><table class='table table-sm align-middle mb-1'>";
-	echo "<thead class='text-center'><tr><th>Filière</th><th>Rang médian des intégrés</th><th>Dernier intégré</th><th>Places</th><th>Intégrés</th></tr></thead><tbody>";
+	// pas de classe Bootstrap « table » : elle efface le fond violet des en-têtes écrits en blanc
+	echo "<div class='table-responsive mb-2'><table class='table-filiere'>";
+	echo "<thead class='text-center'><tr><th>Filière</th><th>Rang médian des intégrés</th><th>Dernier intégré</th><th>Places par an</th><th>Intégrés par an</th></tr></thead><tbody>";
 	foreach ($lignes as $ligne) {
 		$peu = ((int) $ligne['Integres'] < INTEGRES_MINIMUM);
 		echo "<tr" . ($peu ? " class='text-secondary'" : "") . ">";
 		echo "<td><strong>" . escapeHtml(strtoupper($ligne['Filiere'])) . "</strong><br><small class='text-secondary'>" . escapeHtml(str_replace(' ; ', ' · ', (string) $ligne['Concours'])) . "</small>"
 			. ($peu ? " <i class='bi bi-exclamation-triangle' title='Moins de " . INTEGRES_MINIMUM . " intégrés : valeur peu représentative.'></i>" : "") . "</td>";
-		echo "<td class='text-end'>" . formaterRangSurInscrits($ligne['RangMedianMoyen'], $ligne['InscritsMoyen'], $ligne['RatioMedian']) . "</td>";
-		echo "<td class='text-end'>" . formaterRangSurInscrits($ligne['RangDernierMoyen'], $ligne['InscritsMoyen'], $ligne['RatioDernier']) . "</td>";
-		echo "<td class='text-center'>" . (int) $ligne['Places'] . "</td>";
-		echo "<td class='text-center'>" . (int) $ligne['Integres'] . "</td>";
+		echo "<td style='text-align:right'>" . formaterRangSurInscrits($ligne['RangMedianMoyen'], $ligne['InscritsMoyen'], $ligne['RatioMedian']) . "</td>";
+		echo "<td style='text-align:right'>" . formaterRangSurInscrits($ligne['RangDernierMoyen'], $ligne['InscritsMoyen'], $ligne['RatioDernier']) . "</td>";
+		echo "<td style='text-align:center'>" . moyenneParAn($ligne['Places'], $ligne['Annees']) . "</td>";
+		echo "<td style='text-align:center'>" . moyenneParAn($ligne['Integres'], $ligne['Annees']) . "</td>";
 		echo "</tr>";
 	}
 	echo "</tbody></table></div>";
-	echo "<p class='small text-secondary mb-0'>Moyenne sur toutes les années, pondérée par les intégrés. "
+	echo "<p class='small text-secondary mb-0'>Moyennes sur toutes les années publiées (rangs pondérés par les intégrés ; places et intégrés par année). "
 		. "<strong>Ces pourcentages ne sont pas directement comparables d'une filière à l'autre</strong> : les candidats et les concours diffèrent, "
 		. "et le nombre d'inscrits aussi. Ils indiquent où se situent les intégrés dans la liste de leur concours, pas une probabilité d'admission.</p>";
 	echo "</section>";
