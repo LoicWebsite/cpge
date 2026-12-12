@@ -71,10 +71,17 @@
 	} catch (PDOException $erreur) {
 		$optionsConcours = [];
 	}
+	// choix réunissant les deux concours, proposé s'ils ont tous deux des résultats (en fin de liste :
+	// le concours affiché par défaut reste un concours unique)
+	if (count(array_intersect(CONCOURS_MINES, array_keys($optionsConcours))) === count(CONCOURS_MINES)) {
+		$optionsConcours[CHOIX_MINES] = max($optionsConcours[CONCOURS_MINES[0]], $optionsConcours[CONCOURS_MINES[1]]);
+	}
 	$concoursDemande = trim((string) $concours);
 	$concoursChoisi = isset($optionsConcours[$concoursDemande]) ? $concoursDemande : (string) (array_key_first($optionsConcours) ?? "");
 	// concours demandé mais sans résultat pour cette filière et cette année : on affiche le plus gros, avec un message
 	$concoursIntrouvable = ($concoursDemande !== "" && $concoursDemande !== $concoursChoisi) ? $concoursDemande : "";
+	$minesReunies = ($concoursChoisi === CHOIX_MINES);
+	$membresConcours = $minesReunies ? CONCOURS_MINES : [$concoursChoisi];
 
 	// URL canonique : on garde uniquement les paramètres qui modifient le contenu
 	$criteresPage = ['filiere' => $filiere, 'an' => $an];
@@ -151,7 +158,7 @@
 			</ul>
 
 			<h2 class="h6 mt-3">2. Ne comparer que des écoles du même concours</h2>
-			<p>Un pourcentage n'a de sens que dans la liste de candidats d'un concours. D'un concours à l'autre, la même place ne veut pas dire le même niveau : les candidats choisissent leurs concours, et une banque réservée à des candidats ambitieux n'a pas le même public qu'un concours ouvert à tous. C'est pourquoi un seul concours est affiché à la fois. Même au sein d'un concours, <strong>les écoles voisines se chevauchent</strong> : le dernier intégré d'une école peut être proche du rang médian de l'école juste en dessous. Un petit écart n'est pas une différence de valeur entre les élèves.</p>
+			<p>Un pourcentage n'a de sens que dans la liste de candidats d'un concours. D'un concours à l'autre, la même place ne veut pas dire le même niveau : les candidats choisissent leurs concours, et une banque réservée à des candidats ambitieux n'a pas le même public qu'un concours ouvert à tous. C'est pourquoi un seul concours est affiché à la fois, à une exception près : Mines-Ponts et Mines-Télécom, qui partagent leurs écrits, peuvent être affichés ensemble (les oraux et les classements restent distincts, la comparaison entre les deux n'est qu'approximative). Même au sein d'un concours, <strong>les écoles voisines se chevauchent</strong> : le dernier intégré d'une école peut être proche du rang médian de l'école juste en dessous. Un petit écart n'est pas une différence de valeur entre les élèves.</p>
 
 			<h2 class="h6 mt-3">3. Les filtres</h2>
 			<ul>
@@ -241,7 +248,12 @@
 		if ($concoursChoisi !== "") {
 			// Agrégation par école. Le tri se fait dans une requête englobante : MySQL refuse un alias
 			// d'agrégat dans une expression de ORDER BY (erreur 1247), même s'il l'accepte seul.
-			$params = [':filiere' => $filiere, ':concours' => $concoursChoisi, ':minimum' => INTEGRES_MINIMUM];
+			$params = [':filiere' => $filiere, ':minimum' => INTEGRES_MINIMUM];
+			$marqueurs = [];
+			foreach ($membresConcours as $i => $nomMembre) {
+				$marqueurs[] = ":concours" . $i;
+				$params[":concours" . $i] = $nomMembre;
+			}
 			if ($an !== "toutes") $params[':an'] = $an;
 			// Filtre par spécialité : écoles ayant au moins une spécialité retenue (Decision = inclure)
 			// dans le domaine choisi ou dans l'un de ses domaines enfants.
@@ -258,10 +270,11 @@
 				$params[':domaine1'] = $domaineChoisi;
 				$params[':domaine2'] = $domaineChoisi;
 			}
-			$sql = "SELECT * FROM (SELECT ec.Ecole, " . sqlColonnesMesures() . "
+			// une ligne par école et par concours : chaque rang reste rapporté aux inscrits de son concours
+			$sql = "SELECT * FROM (SELECT ec.Ecole, n.Concours, " . sqlColonnesMesures() . "
 					" . sqlSourceAccessibilite() . "
-					WHERE n.Filiere = :filiere AND n.Concours = :concours" . ($an !== "toutes" ? " AND n.An = :an" : "") . $filtreDomaine . sqlFiltresQualite() . "
-					GROUP BY ec.Ecole
+					WHERE n.Filiere = :filiere AND n.Concours IN (" . implode(", ", $marqueurs) . ")" . ($an !== "toutes" ? " AND n.An = :an" : "") . $filtreDomaine . sqlFiltresQualite() . "
+					GROUP BY ec.Ecole, n.Concours
 					HAVING SUM(n.Integre) >= :minimum) classement
 					ORDER BY (RatioDernier IS NULL), RatioDernier ASC, RatioMedian ASC, Ecole ASC";
 			if ($debug) echo "SQL = " . escapeHtml($sql) . "<br>";
@@ -295,10 +308,15 @@
 			$cleTri = ($triDefaut === 'dernier') ? 'RatioDernier' : 'RatioMedian';
 			// sur toutes les années, les intégrés sont ramenés à une moyenne par an
 			$libelleIntegres = ($an === "toutes") ? "Intégrés par an" : "Intégrés";
-			$idTableau = '"#tableau-accessibilite","rang;école;rang médian des intégrés;dernier intégré;' . ($an === "toutes" ? "intégrés par an" : "intégrés") . '"';
+			$idTableau = '"#tableau-accessibilite","rang;école;' . ($minesReunies ? "concours;" : "") . 'rang médian des intégrés;dernier intégré;' . ($an === "toutes" ? "intégrés par an" : "intégrés") . '"';
 
-			echo "<div class='alert alert-secondary py-2'>Rangs rapportés aux inscrits du concours <strong>« " . escapeHtml($concoursChoisi) . " »</strong>. "
-				. "Ces pourcentages ne se comparent <strong>qu'entre écoles de ce concours</strong>, et ne sont pas une probabilité d'admission. Les écoles voisines se chevauchent : un petit écart n'est pas significatif.</div>";
+			if ($minesReunies) {
+				echo "<div class='alert alert-warning py-2'>Mines-Ponts et Mines-Télécom partagent les <strong>mêmes écrits</strong>, mais <strong>pas les oraux ni le classement</strong> : chaque rang est rapporté aux inscrits de son propre concours, sans aucune correction. "
+					. "D'un concours à l'autre, les pourcentages ne se comparent donc <strong>qu'approximativement</strong>. Ce ne sont pas des probabilités d'admission.</div>";
+			} else {
+				echo "<div class='alert alert-secondary py-2'>Rangs rapportés aux inscrits du concours <strong>« " . escapeHtml($concoursChoisi) . " »</strong>. "
+					. "Ces pourcentages ne se comparent <strong>qu'entre écoles de ce concours</strong>, et ne sont pas une probabilité d'admission. Les écoles voisines se chevauchent : un petit écart n'est pas significatif.</div>";
+			}
 			echo "<h2 class='h5'>" . count($lignes) . " écoles en " . escapeHtml($libelleFiliere) . " &ndash; " . escapeHtml($concoursChoisi) . " &ndash; concours " . escapeHtml($anneeLibelle)
 				. ($domaineChoisi > 0 ? " &ndash; spécialité " . escapeHtml($nomDomaine) : "") . "</h2>";
 			echo "<table id='tableau-accessibilite' data-direction='asc' data-tri-defaut='" . $triDefaut . "'>";
@@ -307,6 +325,7 @@
 			echo "<thead class='text-center'><tr>";
 			echo "<th>&nbsp;Rang&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Classement sur le critère dont le bouton &darr; est en bleu. Les valeurs égales partagent le même rang ; les écoles sans valeur sont en fin de tableau, sans rang.'></i></th>";
 			echo "<th>&nbsp;Ecole&nbsp;</th>";
+			if ($minesReunies) echo "<th>&nbsp;Concours&nbsp;</th>";
 			echo "<th>&nbsp;<button type='button' class='btn btn-secondary btn-sm' data-tri='mediane' title='Trier par rang médian' onclick='trierAccessibilite(this)'>&darr;</button>&nbsp;&nbsp;Rang médian des intégrés&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Rang du candidat médian parmi les intégrés, nombre d&apos;inscrits du concours et pourcentage. Plus le pourcentage est bas, plus l&apos;école est difficile d&apos;accès.'></i></th>";
 			echo "<th>&nbsp;<button type='button' class='btn btn-secondary btn-sm' data-tri='dernier' title='Trier par dernier intégré' onclick='trierAccessibilite(this)'>&darr;</button>&nbsp;&nbsp;Dernier intégré&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Rang du dernier candidat admis, même présentation. Indique jusqu&apos;où l&apos;on peut descendre pour entrer, mais il est sensible aux désistements. Vide s&apos;il n&apos;est pas publié pour au moins 90 % des intégrés.'></i></th>";
 			echo "<th>&nbsp;" . $libelleIntegres . "&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Nombre d&apos;intégrés (moyenne par année sur toutes les années). Sur la période, moins de " . INTEGRES_MINIMUM . " : l&apos;école n&apos;est pas affichée ; moins de 5 : valeur fragile.'></i></th>";
@@ -332,6 +351,7 @@
 					. ($ligne['RatioDernier'] !== null ? number_format((float) $ligne['RatioDernier'], 1, '.', '') : '') . "'>";
 				echo "<td style='text-align:center'>" . ($valeurTri === null ? "&ndash;" : $rang) . "</td>";
 				echo "<td style='padding-left:10px'><a href='" . $urlDetail . "'><strong>" . escapeHtml($nomEcole) . "</strong></a>" . (estEns($nomEcole) ? " *" : "") . "</td>";
+				if ($minesReunies) echo "<td style='padding-left:6px; white-space:nowrap'>" . escapeHtml($ligne['Concours'] === CONCOURS_MINES[0] ? "Mines-Ponts" : "Mines-Télécom") . "</td>";
 				echo "<td style='text-align:right; white-space:nowrap'>" . formaterRangSurInscrits($ligne['RangMedianMoyen'], $ligne['InscritsMoyen'], $ligne['RatioMedian']) . "&nbsp;</td>";
 				echo "<td style='text-align:right; white-space:nowrap'>" . formaterRangSurInscrits($ligne['RangDernierMoyen'], $ligne['InscritsMoyen'], $ligne['RatioDernier']) . "&nbsp;</td>";
 				echo "<td style='text-align:center" . ($fragile ? "; color:#888" : "") . "'>" . moyenneParAn($ligne['Integres'], $ligne['Annees']) . "</td>";

@@ -25,6 +25,11 @@ const COUVERTURE_DERNIER_MINIMUM = 0.9;
 // Intégrés minimum pour afficher une école : en dessous, la médiane est trop instable.
 const INTEGRES_MINIMUM = 3;
 
+// Mines-Ponts et Mines-Télécom partagent leurs écrits : la page propose de les réunir dans un même
+// tableau. Les oraux et les classements restent distincts, chaque rang est rapporté à son concours.
+const CHOIX_MINES = "Mines-Ponts + Mines-Télécom (écrits communs)";
+const CONCOURS_MINES = ["Concours Commun MINES-PONTS", "Concours Mines - Télécom"];
+
 /** Nombre écrit pour du SQL : toujours un point décimal, quelle que soit la locale. */
 function nombreSql(float $valeur): string {
 	$texte = rtrim(rtrim(number_format($valeur, 4, '.', ''), '0'), '.');
