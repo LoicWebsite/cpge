@@ -183,7 +183,7 @@
 		<form method="get" class="row g-2 align-items-end" style="margin-bottom:20px;" aria-label="Choix de la filière, du concours et de l'année">
 			<div class="col-auto">
 				<label for="filiere" class="form-label mb-0">Filière</label>
-				<select id="filiere" name="filiere" class="form-select" onchange="this.form.concours.value=''; this.form.submit()">
+				<select id="filiere" name="filiere" class="form-select" onchange="this.form.submit()">
 				<?php
 					$filieresAffichees = ["mp" => "MP", "mpi" => "MPI", "pc" => "PC", "psi" => "PSI", "pt" => "PT", "tsi" => "TSI", "bcpst" => "BCPST", "tb" => "TB", "tpc" => "TPC"];
 					foreach ($filieresAffichees as $code => $libelle) {
