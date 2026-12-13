@@ -13,6 +13,14 @@
  
  	<style>
 		ul {list-style-type: none;}
+		.accueil-question {transition: border-color .2s, box-shadow .2s;}
+		.accueil-question h3 {color: #483d8b;}
+		.accueil-question p::before {content: "→ ";}
+		.accueil-question p {text-align: left;}
+		.accueil-question:hover, .accueil-question:focus-visible {
+			border-color: #483d8b !important;
+			box-shadow: 0 .25rem .75rem rgba(72, 61, 139, .15);
+		}
  	</style>
     
     <title>Statistiques admissions en écoles d'ingénieurs</title>
@@ -45,13 +53,61 @@
 
 	<main class="container">
 
+		<section class="mb-5" aria-labelledby="titre-questions">
+			<h2 id="titre-questions" class="h4 text-center mb-4">Que cherchez-vous ?</h2>
+			<div class="row g-3 justify-content-center">
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="statistique-integration-ecole-d-ingenieur-par-ecole-cpge-post-prepa.php">
+						<h3 class="h5"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i>&nbsp; Vous avez déjà une école en tête ?</h3>
+						<p class="mb-0">Retrouvez ses admissions, ses spécialités et son accessibilité.</p>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="statistique-integration-ecole-d-ingenieur-par-specialite-cpge-post-prepa.php">
+						<h3 class="h5"><i class="bi bi-diagram-3" aria-hidden="true"></i>&nbsp; Quelles écoles proposent la spécialité qui vous intéresse ?</h3>
+						<p class="mb-0">Recherchez une école par spécialité ou domaine d'intérêt.</p>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="statistique-integration-ecole-d-ingenieur-par-filiere-cpge-post-prepa.php">
+						<h3 class="h5"><i class="bi bi-bank2" aria-hidden="true"></i>&nbsp; Quels résultats pour votre filière et votre concours ?</h3>
+						<p class="mb-0">Explorez les statistiques d'admission par filière, concours et année.</p>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="accessibilite-ecoles-ingenieur-par-filiere.php">
+						<h3 class="h5"><i class="bi bi-funnel" aria-hidden="true"></i>&nbsp; Quelle est l'accessibilité des écoles dans un concours ?</h3>
+						<p class="mb-0">Comparez les rangs des intégrés pour une filière et un concours.</p>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="paysage-specialites-ecoles-ingenieur.php">
+						<h3 class="h5"><i class="bi bi-diagram-3" aria-hidden="true"></i>&nbsp; Quelles spécialités existent en école d'ingénieurs ?</h3>
+						<p class="mb-0">Découvrez le panorama des domaines et des spécialités.</p>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="classement-ecole-d-ingenieur.php">
+						<h3 class="h5"><i class="bi bi-clipboard-data" aria-hidden="true"></i>&nbsp; Vous souhaitez consulter les classements ?</h3>
+						<p class="mb-0">Découvrez les classements des écoles d'ingénieurs.</p>
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="salaire-ingenieur-cpge-post-prepa.php">
+						<h3 class="h5"><i class="bi bi-cash-stack" aria-hidden="true"></i>&nbsp; Quels salaires après une école d'ingénieurs ?</h3>
+						<p class="mb-0">Consultez les salaires des diplômés en début de carrière.</p>
+					</a>
+				</div>
+			</div>
+		</section>
+
 		<div id="actualite" class="container ancre mt-4 mb-5">
 			<div class="border rounded bg-light p-3 p-md-4 mx-auto" style="max-width:800px;">
 				<h2 class="h5 mb-3"><i class="bi bi-stars"></i>&nbsp;&nbsp;Nouveautés</h2>
 				<ul class="mb-0 ps-4" style="list-style-type:disc;">
 					<li class="mb-3">
-						<strong>Résultats des concours 2026</strong><br/>
-						Les <a href="statistique-integration-ecole-d-ingenieur-par-filiere-cpge-post-prepa.php">statistiques d'admission de la session 2026</a> sont disponibles pour toutes les filières (BCPST, MP, MPI, PC, PSI, PT, TB, TPC et TSI). Vous pouvez les comparer aux années précédentes, depuis 2016.
+						<strong>Accessibilité des écoles</strong><br/>
+						Comparez l'<a href="accessibilite-ecoles-ingenieur-par-filiere.php">accessibilité des écoles par filière et concours</a>, puis consultez la fiche d'une école pour retrouver ses résultats détaillés.
 					</li>
 					<li class="mb-3">
 						<strong>Recherche par spécialité</strong><br/>
@@ -67,74 +123,14 @@
 
 		<section>
 
-			<div>
-				<p class="text-center"><i class="bi bi-bank2"></i>&nbsp;&nbsp;<a href="statistique-integration-ecole-d-ingenieur-par-filiere-cpge-post-prepa.php">Statistiques d'admissions <strong>par filière</strong> et concours</a></p>
-				<p class="text-center"><i class="bi bi-mortarboard-fill"></i>&nbsp;&nbsp;<a href="statistique-integration-ecole-d-ingenieur-par-ecole-cpge-post-prepa.php">Statistiques d'admissions <strong>pour une école</strong></a></p>
-				<p class="text-center"><i class="bi bi-diagram-3"></i>&nbsp;&nbsp;<a href="statistique-integration-ecole-d-ingenieur-par-specialite-cpge-post-prepa.php">Recherche d'une école <strong>par spécialité</strong></a></p>
-				<p class="text-center"><i class="bi bi-clipboard-data"></i>&nbsp;&nbsp;<a href="classement-ecole-d-ingenieur.php"><strong>Classement</strong> des écoles</a></p>
-			</div>
-			<br/><hr>
-			<h2 class="h4">A quoi sert ce site ?</h2>
+			<h2 class="h4">À quoi sert ce site ?</h2>
 			<br/>
 			<div>
-				<p>Ce site est <strong>un outil d'exploration des écoles d'ingénieurs accessibles après une CPGE</strong>. Il rassemble, dans une interface unique, les statistiques d'admission issues du SCEI, les principaux classements disponibles et les spécialités proposées par les écoles.</p>
-				<p>Vous pouvez l'utiliser de plusieurs façons : rechercher une école par filière et concours, consulter les résultats d'admission d'une école donnée, comparer les classements, ou encore trouver des écoles à partir d'un domaine qui vous intéresse comme l'informatique, l'énergie, la robotique, les matériaux ou la santé.</p>
-				<p>Les données d'admission couvrent les années 2016 à 2026. Les rangs des derniers admis sont enrichis à partir des rapports des concours, notamment Polytechnique, CentraleSupélec, Mines-Télécom et Mines-Ponts.
-						<i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='&bull; Pour le concours CentraleSupelec, le rang du dernier admis par école est connu uniquement pour les années de 2019 à 2022 pour les filières MP, PC, PSI et TSI. A partir de 2023 le concours ne publie plus le rang du dernier admis dans son rapport du jury.<br/>
-						<br/>&bull;  Pour le concours Mines-Ponts, le rang du dernier admis par école est connu pour les filières MP, PC et PSI depuis 2022, et MPI depuis 2023.<br/>
-						<br/>&bull;  Pour les concours Polytechnique et Mines-Telecom, le rang du dernier admis par école est connu pour toutes les filières.<br/>
-						<br/>&bull;  Pour les concours de la filière BCPST G2E, A ENV, A BIO et A PC BIO, le rang du dernier admis est connu pour toutes les années.<br/>
-						<br/>&bull;  Pour tous les autres concours, le rang du dernier admis est connu uniquement pour les années 2016 et 2017.'></i></p>
-				<p>Les informations sur les spécialités couvrent toutes les écoles accessibles aux CPGE. Les spécialités ont été rencensées en 2026 (sources : les sites Web des écoles).</p>
+				<p>Ce site vous aide à explorer les écoles d'ingénieurs accessibles après une CPGE et à préparer vos choix de vœux.</p>
+				<p>Il rassemble les statistiques d'admission, les spécialités, les classements et les salaires des diplômés. Certains rangs du dernier admis sont estimés lorsqu'ils ne sont pas publiés.</p>
+				<p>Les chiffres sont des repères pour vous informer, <strong>pas une garantie d'admission</strong>.</p>
 			</div>
 			<br/>
-		</section>
-
-		<section class="container">
-			<div class="row gy-4 justify-content-md-center">
-			    <div class="col-md">
-					<div class="p-3 border bg-light">
-						<h2 class="h4 pb-2"><i class="bi bi-bank2"></i>&nbsp;&nbsp;Par filière et concours</h2>
-						<p>Vous pouvez visualiser les statistiques d'admissions en choisissant la filière (MP, PC, PT...), puis le concours et éventuellement l'école.
-						  Il est également possible de sélectionner une année particulière.</p>
-						<p><i class="bi bi-bank2"></i>&nbsp;&nbsp;<a href="statistique-integration-ecole-d-ingenieur-par-filiere-cpge-post-prepa.php">Voir les statistiques d'admissions <strong>par filière</strong> et concours<br/><br/>
-							<img src="image/statistiques-filiere-CPGE.png" class="img-fluid img-thumbnail" alt="tableau statistiques des résultats d'admissions d'une école d'ingénieur post prépa pour une filière">
-						</a></p>
-					</div>
-				</div>
-				<div class="col-md">
-					<div class="p-3 border bg-light">
-						<h2 class="h4 pb-2"><i class="bi bi-mortarboard-fill"></i>&nbsp;&nbsp;Par école</h2>
-						<p>Vous pouvez aussi visualiser les statistiques pour une école donnée, quelque soit le concours et la filière (MP, PC, PT...).
-						  Toutes les années de 2016 à 2026 seront alors affichées pour cette école.</p>
-						<p><i class="bi bi-mortarboard-fill"></i>&nbsp;&nbsp;<a href="statistique-integration-ecole-d-ingenieur-par-ecole-cpge-post-prepa.php">Voir les statistiques d'admissions <strong>pour une école</strong><br/><br/>
-							<img src="image/statistiques-ecole-CPGE.png" class="img-fluid img-thumbnail" alt="tableau statistiques des résultats d'admissions d'une école d'ingénieur pour toutes ses filières d'admissions'">
-						</a></p>
-					</div>
-				</div>
-			</div>
-			<br/><br/>
-			<div class="row gy-4 justify-content-md-center">
-			    <div class="col-md-6">
-					<div class="p-3 border bg-light">
-						<h2 class="h4 pb-2"><i class="bi bi-diagram-3"></i>&nbsp;&nbsp;Par spécialité</h2>
-						<p>Vous pouvez rechercher les écoles qui proposent une spécialité ou un domaine qui vous intéresse (informatique, robotique, énergie, matériaux...). La recherche tient compte du nom de la spécialité ou des groupes de spécialités et d'une liste de synonymes pour élargir les résultats pertinents.</p>
-						<p><i class="bi bi-diagram-3"></i>&nbsp;&nbsp;<a href="statistique-integration-ecole-d-ingenieur-par-specialite-cpge-post-prepa.php">Chercher une école <strong>par spécialité</strong></a></p>
-						<p><a href="statistique-integration-ecole-d-ingenieur-par-specialite-cpge-post-prepa.php">
-							<img src="image/recherche-specialite.png" class="img-fluid img-thumbnail" alt="recherche des écoles d'ingénieurs par spécialité">
-						</a></p>
-					</div>
-				</div>
-			    <div class="col-md-6">
-					<div class="p-3 border bg-light">
-						<h2 class="h4 pb-2"><i class="bi bi-clipboard-data"></i>&nbsp;&nbsp;Classement des écoles</h2>
-						<p>Vous pouvez également regarder les classements des écoles (issus du magazine L'Etudiant, du site DAUR Rankings et du magazine Le Figaro étudiant). Cette page liste pour chacun des 3 classements, toutes les écoles post prépa sans avoir à paginer. En cliquant sur une école pour pouvez voir ses statistiques d'admissions. Et le site web des écoles est indiqué directement sur cette page sans avoir à zoomer.</p>
-						<p><i class="bi bi-clipboard-data"></i>&nbsp;&nbsp;<a href="classement-ecole-d-ingenieur.php">Voir le <strong>classement des écoles</strong><br/><br/>
-							<img src="image/classement-ecole-ingenieur.png" class="img-fluid img-thumbnail" alt="classement des écoles d'ingénieurs post prépa">
-						</a></p>
-					</div>
-				</div>
-			</div>
 		</section>
 
 		<section id="propos">
@@ -156,7 +152,17 @@
 			<p>Ce site est un projet personnel et bénévole. Dans un souci de transparence, le code source ainsi que les données utilisées pour construire les statistiques sont accessibles publiquement sur GitHub.</p>
 			<p><a href="https://github.com/LoicWebsite/cpge/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i>&nbsp;&nbsp;Voir le code source et les données du site sur GitHub</a></p>
 			<p>Les données proviennent notamment du SCEI, de la CTI, des rapports des concours et des publications des organismes de classement. Elles sont intégrées et mises en forme dans une base de données afin de permettre leur exploration sur le site.</p>
+			<p>Les données d'admission couvrent les années 2016 à 2026. Les rangs des derniers admis sont complétés à partir des rapports des concours, mais leur disponibilité varie :</p>
+			<ul class="ps-4" style="list-style-type:disc;">
+				<li><strong>CentraleSupélec</strong> : le rang est connu de 2019 à 2022 pour les filières MP, PC, PSI et TSI. Il n'est plus publié dans le rapport du jury depuis 2023.</li>
+				<li><strong>Mines-Ponts</strong> : le rang est connu depuis 2022 pour MP, PC et PSI, et depuis 2023 pour MPI.</li>
+				<li><strong>Polytechnique et Mines-Télécom</strong> : le rang est connu pour toutes les filières.</li>
+				<li><strong>BCPST (G2E, A ENV, A BIO et A PC BIO)</strong> : le rang est connu pour toutes les années.</li>
+			</ul>
+			<p>Pour les années 2016 et 2017, le SCEI publiait le rang du dernier candidat appelé. Pour certains concours, les rangs récents non publiés peuvent être <a href="estimation-rang-dernier-integre-ecole-d-ingenieur.php">estimés</a>.</p>
+			<p>Les spécialités ont été recensées en 2026 à partir des sites des écoles.</p>
 			<p>Les données sont mises à jour chaque année après la publication des résultats des concours, des rapports des jurys et des nouveaux classements.</p>
+			<p>Merci à Marceau pour sa contribution sur l’accessibilité des écoles.</p>
 			<br/>
 		</section>
 

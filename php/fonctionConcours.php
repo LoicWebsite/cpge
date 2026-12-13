@@ -6,7 +6,16 @@ require_once __DIR__ . '/navigationRetour.php';
 function openDatabase() {
     static $db = null; // Pour éviter de recréer la connexion à chaque appel
     if ($db === null) {
-        $db = new PDO("mysql:host=localhost;dbname=cpge;charset=utf8", "USER", "PASSWORD");
+        $cheminConfig = __DIR__ . '/config.local.php';
+        if (!is_file($cheminConfig)) {
+            throw new PDOException('Configuration MySQL manquante : créez php/config.local.php à partir de php/config.example.php.');
+        }
+        $config = require $cheminConfig;
+        if (!is_array($config) || !isset($config['dsn'], $config['user'], $config['password'])
+            || !is_string($config['dsn']) || !is_string($config['user']) || !is_string($config['password'])) {
+            throw new PDOException('Configuration MySQL invalide dans php/config.local.php.');
+        }
+        $db = new PDO($config['dsn'], $config['user'], $config['password']);
 
 		// passege au mode exception pour les erreurs
 		$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

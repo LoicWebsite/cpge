@@ -287,7 +287,7 @@
 			echo "<div class='table-responsive'>";
 			echo "<table id='tableau-par-filiere'>";
 			echo "<caption style='caption-side:top;'><small>Double cliquer &nbsp;<i class='bi bi-cursor-fill' aria-hidden='true'></i>&nbsp; sur une ligne pour voir le détail de cette école.";
-			$idTableau = '"#tableau-par-filiere","concours;école;année;places;inscrits;intégrés;rang médian;sélectivité médiane;rang dernier;sélectivité"';
+			$idTableau = '"#tableau-par-filiere","concours;école;année;places;inscrits;intégrés;rang médian;accessibilité médiane;rang dernier;accessibilité"';
 			echo "<br>En <span class='estimation-valeur'>gris italique</span> : rang du dernier estimé, car non publié par le concours. <a href='" . URL_METHODE_ESTIMATION . "'>Comment est-il estimé ?</a>";
 			echo "<br>Cliquer sur le bouton pour télécharger le tableau au format CSV : </small><button type='button' class='btn btn-secondary btn-sm' onclick='tableToCSV(".$idTableau.")'><i class='bi bi-download'></i> csv</button></small></caption>";
 			echo "<thead class='text-center'>";
@@ -308,11 +308,11 @@
 			echo "<th>&nbsp;Inscrits&nbsp;<br/><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-html='true' title='Le nombre d&apos;inscrits est soit celui de l&apos;école soit par défaut celui du concours.'></i></th>";
 			echo "<th>&nbsp;Integrés&nbsp;</th>";
 			echo "<th>&nbsp;Rang median&nbsp;<br/><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Depuis 2018 les statistiques SCEI affichent le rang médian et le rang moyen. Pour simplifier la lecture ici, seul le rang médian est affiché.'></i></th>";
-			echo "<th>&nbsp;<button id='selectivite' type='button' class='btn btn-secondary btn-sm' title='Trier par sélectivité médiane croissante' onclick='triSelectiviteMediane()'>&darr;</button>&nbsp;&nbsp;Sélectivité médiane&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Sélectivité médiane = Rang médian des admis / Nombre d&apos;inscrits'></i></th>";
+			echo "<th>&nbsp;<button id='selectivite' type='button' class='btn btn-secondary btn-sm' title='Trier par accessibilité médiane croissante' onclick='triSelectiviteMediane()'>&darr;</button>&nbsp;&nbsp;Accessibilité médiane&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Accessibilité médiane = Rang médian des admis / Nombre d&apos;inscrits'></i></th>";
 			echo "<th>&nbsp;Rang dernier&nbsp;<br/><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='&bull; Le rang du dernier appelé a été supprimé des statistiques SCEI à partir de 2018.<br/>Il a été remplacé par le rang médian et le rang moyen.<br/>
 					<br/>&bull; Seuls certains concours continuent à publier le rang du dernier admis par école (voir la note d&apos;information &#x24D8; en page d&apos;accueil pour plus de détails).<br/>
-					<br/>&bull; Quand il n&apos;est pas publié, il est estimé : la valeur est en <i>italique gris</i> et précédée de &ge; (minimum garanti). Passer la souris sur la valeur pour voir les autres repères. La sélectivité n&apos;est alors pas calculée.'></i></th>";
-			echo "<th>&nbsp;<button id='dernier' type='button' class='btn btn-secondary btn-sm' title='Trier par sélectivité croissante' onclick='triSelectiviteDernier()'>&darr;</button>&nbsp;&nbsp;Sélectivité&nbsp;<br/><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Sélectivité = Rang du dernier admis / Nombre d&apos;inscrits'></i></th>";
+					<br/>&bull; Quand il n&apos;est pas publié, il est estimé : la valeur est en <i>italique gris</i> et précédée de &ge; (minimum garanti). Passer la souris sur la valeur pour voir les autres repères. L&apos;accessibilité n&apos;est alors pas calculée.'></i></th>";
+			echo "<th>&nbsp;<button id='dernier' type='button' class='btn btn-secondary btn-sm' title='Trier par accessibilité croissante' onclick='triSelectiviteDernier()'>&darr;</button>&nbsp;&nbsp;Accessibilité&nbsp;<br/><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Accessibilité = Rang du dernier admis / Nombre d&apos;inscrits'></i></th>";
 			echo "</tr></thead>";
 
 			$ecoleCourante = "";
@@ -501,7 +501,7 @@
 					echo "<span>Rang dernier : <strong>" . escapeHtml(formater($ligneCarte['dernier'], 0)) . "</strong>"
 						. ($ligneCarte['selectivite'] != 0 ? " (" . escapeHtml(formater($ligneCarte['selectivite'], 1)) . "%)" : "") . "</span>";
 				} elseif ($ligneCarte['estimation'] !== null) {
-					// estimé, car non publié par le concours : gris italique, sans sélectivité
+					// estimé, car non publié par le concours : gris italique, sans calcul d'accessibilité
 					echo "<span>Rang dernier estimé : <span class='estimation-valeur'>" . escapeHtml(valeurEstimation($ligneCarte['estimation'])) . "</span></span>";
 				}
 				echo "</div>";
@@ -623,10 +623,10 @@
 				if (typeColonne === 'ecole' && headerText.includes('Ecole')) {
 					colonneIndex = i;
 					break;
-				} else if (typeColonne === 'selectiviteMediane' && headerText.includes('Sélectivité médiane')) {
+				} else if (typeColonne === 'selectiviteMediane' && headerText.includes('Accessibilité médiane')) {
 					colonneIndex = i;
 					break;
-				} else if (typeColonne === 'selectiviteDernier' && headerText.includes('Sélectivité') && !headerText.includes('médiane')) {
+				} else if (typeColonne === 'selectiviteDernier' && headerText.includes('Accessibilité') && !headerText.includes('médiane')) {
 					colonneIndex = i;
 					break;
 				} else if (typeColonne === 'concours' && headerText.includes('Concours')) {

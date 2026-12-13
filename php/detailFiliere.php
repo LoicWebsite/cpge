@@ -120,7 +120,7 @@ function chargerNotesFiliere(PDO $db, array $ecolesConcours, string $filiere, bo
 	return $parFormation;
 }
 
-// Sélectivités calculées à partir d'une ligne de la table Note.
+// Le libellé affiché est désormais « accessibilité » ; calculerSelectivites et selectivite* sont des noms historiques.
 function calculerSelectivites(array $ligne): array {
 	$selectivite = '';
 	$selectiviteMediane = '';
@@ -363,8 +363,8 @@ function afficherFiliere(string $filiere, array $parFormations, string $ecole = 
 			afficherTuile("Inscrits", formater($derniere['Inscrit'], 0), "bi-people-fill");
 			afficherTuile("Intégrés", formater($derniere['Integre'], 0), "bi-check-circle-fill");
 			// Rang médian toujours affiché (publié par le SCEI). Quand le dernier admis est publié :
-			// rang médian, dernier admis, sélectivité (dernier / inscrits). Sinon : rang médian,
-			// sélectivité médiane, puis le dernier admis estimé, du plus sûr au plus incertain.
+			// rang médian, dernier admis, accessibilité (dernier / inscrits). Sinon : rang médian,
+			// accessibilité médiane, puis le dernier admis estimé, du plus sûr au plus incertain.
 			$estimationDerniere = estimationDeLigne($derniere);
 			$dernierPublie = ($derniere['Dernier'] <> 0 && $derniere['Dernier'] <> '');
 			afficherTuile(
@@ -381,17 +381,17 @@ function afficherFiliere(string $filiere, array $parFormations, string $ecole = 
 					"Rang du dernier candidat admis dans l&apos;école."
 				);
 				afficherTuile(
-					"Sélectivité",
+					"Accessibilité",
 					$selectivites['selectivite'] === '' ? '' : formater($selectivites['selectivite'], 1) . "%",
 					"bi-funnel-fill",
-					"La sélectivité est le rapport rang du dernier admis divisé par le nombre d&apos;inscrits."
+					"L&apos;accessibilité est le rapport rang du dernier admis divisé par le nombre d&apos;inscrits."
 				);
 			} else {
 				afficherTuile(
-					"Sélectivité méd.",
+					"Accessibilité méd.",
 					$selectivites['mediane'] === '' ? '' : formater($selectivites['mediane'], 1) . "%",
 					"bi-funnel-fill",
-					"La sélectivité médiane est le rapport rang médian divisé par le nombre d&apos;inscrits."
+					"L&apos;accessibilité médiane est le rapport rang médian divisé par le nombre d&apos;inscrits."
 				);
 				if ($estimationDerniere !== null) {
 					afficherTuile(
@@ -428,14 +428,14 @@ function afficherFiliere(string $filiere, array $parFormations, string $ecole = 
 			);
 
 			afficherTableauHistorique(
-				"<i class='bi bi-bar-chart-line'></i>&nbsp; Rangs et sélectivité par année",
+				"<i class='bi bi-bar-chart-line'></i>&nbsp; Rangs et accessibilité par année",
 				$lignes,
 				[
 					"Rang médian"      => ['RangMedian', 0, '', "Rang médian des candidats admis."],
 					"Rang moyen"       => ['RangMoyen', 0, '', "Rang moyen des candidats admis."],
 					"Dernier admis"    => ['Dernier', 0, '', "Rang du dernier candidat admis.<br/>Quand le concours ne le publie pas, il est estimé : la valeur est alors affichée en <i>italique gris</i> (minimum garanti, précédé de &ge;)."],
-					"Sélectivité méd." => ['SelectiviteMediane', 1, '%', "La sélectivité médiane est le rapport rang médian divisé par le nombre d&apos;inscrits."],
-					"Sélectivité"      => ['Selectivite', 1, '%', "La sélectivité est le rapport rang du dernier admis divisé par le nombre d&apos;inscrits.<br/>Quand le rang du dernier admis est estimé (car non publié), la sélectivité n&apos;est pas calculée."],
+					"Accessibilité médiane" => ['SelectiviteMediane', 1, '%', "L&apos;accessibilité médiane est le rapport rang médian divisé par le nombre d&apos;inscrits."],
+					"Accessibilité"      => ['Selectivite', 1, '%', "L&apos;accessibilité est le rapport rang du dernier admis divisé par le nombre d&apos;inscrits.<br/>Quand le rang du dernier admis est estimé (car non publié), l&apos;accessibilité n&apos;est pas calculée."],
 				]
 			);
 		}

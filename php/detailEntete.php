@@ -327,8 +327,8 @@ function afficherBadgesEntete(array $classements, array $attractivite = [], ?arr
 		$aideFrais .= isset($cti['FraisCampagne']) ? ' ' . $cti['FraisCampagne'] . ')' : ')';
 		if (!empty($cti['FraisVariables'])) {
 			$aideFrais .= isset($cti['Frais'])
-				? '. Les tarifs varient selon le diplôme ; montant du diplôme D1.'
-				: '. Les tarifs varient selon le diplôme ; aucun montant disponible pour le D1.';
+				? '. Les tarifs varient selon le diplôme. Montant du diplôme D1.'
+				: '. Les tarifs varient selon le diplôme. Aucun montant disponible pour le D1.';
 		}
 		$aideFrais = $cti['FraisAide'] ?? $aideFrais;
 		afficherPastilleRepere(

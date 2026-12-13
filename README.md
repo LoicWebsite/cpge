@@ -143,17 +143,15 @@ Pour reproduire le site :
 5. importer les fichiers `*- data.sql` présents dans `mySQL/` ;
 6. importer `mySQL/cpge - views.sql` en dernier ;
 7. placer les fichiers du site dans le répertoire utilisé par le serveur web ;
-8. configurer les paramètres de connexion à MySQL dans les scripts PHP concernés.
+8. copier `php/config.example.php` vers `php/config.local.php` et renseigner les paramètres de connexion à MySQL.
 
-Les fichiers PHP utilisent les valeurs d'exemple suivantes :
+Dans `php/config.local.php`, renseignez le DSN (hôte, nom de la base et jeu de caractères), l'utilisateur et le mot de passe MySQL. Ce fichier est ignoré par Git : ne le commitez pas et ne renseignez jamais d'identifiants réels dans `php/config.example.php`. Chaque environnement dispose de son propre fichier de configuration.
 
-```php
-DB_NAME = 'cpge';
-DB_USER = 'USER';
-DB_PASS = 'PASSWORD';
-```
+L'utilisateur MySQL doit disposer des droits nécessaires sur la base installée. Si la base ne s'appelle pas `cpge`, adaptez le DSN et les commandes d'importation. Pour MAMP, indiquez si nécessaire l'adresse et le port MySQL configurés dans MAMP (par exemple `host=127.0.0.1;port=8889`). Avant de déployer le code, créez aussi `php/config.local.php` sur le serveur avec ses propres identifiants. Le compte exécutant PHP doit pouvoir lire ce fichier, sans que son contenu soit accessible aux visiteurs.
 
-`USER` et `PASSWORD` sont des placeholders. Ils doivent être remplacés par les identifiants d'un utilisateur MySQL disposant des droits nécessaires sur la base installée. Le nom de la base `cpge` peut également être remplacé si une autre base est utilisée ; dans ce cas, il faut le modifier dans les scripts PHP et dans les commandes d'importation.
+Pour activer Google Analytics, renseignez `google_analytics_id` dans ce même fichier. Laissez cette valeur vide pour désactiver Analytics, par exemple en local. L'identifiant configuré est visible par les visiteurs dans le code de la page : ce n'est pas un secret.
+
+Cette configuration est utilisée par `openDatabase()` pour le site. Les scripts de maintenance `php/loadInserSup.php`, `php/loadSalaire.php` et `php/miseAJourSiteEcole.php` ont leur propre connexion et leur propre configuration.
 
 La vue SQL utilise `USER` comme `DEFINER`. Cet utilisateur doit donc exister au moment de l'import de `mySQL/cpge - views.sql`, ou la clause `DEFINER` doit être adaptée à l'utilisateur choisi.
 

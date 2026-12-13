@@ -146,91 +146,124 @@
 		</p>
 
 		<div class="collapse" id="detail" style="margin-left:20px;">
-			<p>Cette page répond à une question : <strong>dans ma filière, si je vise un concours, quelles écoles y sont les plus ou les moins accessibles ?</strong> Elle montre où se situent les admis de chaque école dans la liste des candidats du concours. Elle ne mesure ni la qualité de la formation ni la valeur des élèves, et ne donne pas une probabilité d'admission.</p>
+			<p>Cette page répond à une question : <strong>dans ma filière et pour un concours donné, où se situent les candidats intégrés dans le classement ?</strong> Le pourcentage est calculé à partir du rang et du nombre d'inscrits au concours. Il situe le rang dans cette liste (ce n'est ni une probabilité individuelle d'admission ni une mesure de la qualité de l'école).</p>
 
 			<h2 class="h6 mt-3">1. Lire le tableau</h2>
 			<ul>
-				<li><strong>Rang médian des intégrés</strong> : le rang du candidat médian parmi les admis, avec le nombre d'inscrits du concours et le pourcentage. « 200<sup>e</sup> sur 4&nbsp;000 (5&nbsp;%) » veut dire que la moitié des admis étaient classés mieux que le 200<sup>e</sup> d'un concours de 4&nbsp;000 inscrits. <strong>Plus le pourcentage est bas, plus l'école est difficile d'accès.</strong></li>
-				<li><strong>Dernier intégré</strong> : même chose avec le dernier candidat admis. Il indique jusqu'où l'on peut descendre pour entrer, mais il est sensible aux désistements et tous les concours ne le publient pas : il n'est affiché que s'il est connu pour au moins 90&nbsp;% des intégrés de l'école.</li>
-				<li><strong>Classement</strong> : par défaut sur le dernier intégré (sur le rang médian s'il n'est pas publié pour ce concours). Les boutons &darr; permettent de choisir le critère ; un second clic inverse l'ordre. Les valeurs égales partagent le même rang.</li>
-				<li><strong>Intégrés</strong> : nombre d'admis (une moyenne par an quand toutes les années sont choisies). Une école de moins de <?php echo INTEGRES_MINIMUM; ?> intégrés n'est pas affichée, car sa médiane serait trop instable. Quand une école recrute par plusieurs formations du même concours, les valeurs sont moyennées en pondérant par les intégrés.</li>
-				<li><strong>Astérisque</strong> (*) : pour les ENS, les classés portent sur les candidats fonctionnarisables alors que les inscrits portent sur tous les candidats ; le pourcentage est à interpréter avec prudence.</li>
+				<li><strong>Rang médian des intégrés</strong> : le rang médian des candidats intégrés, affiché avec le nombre d'inscrits et le pourcentage (rang ÷ inscrits × 100). Pour une seule année et une seule formation, « 200<sup>e</sup> sur 4&nbsp;000 (5&nbsp;%) » signifie que le rang médian est le 200<sup>e</sup> : environ la moitié des intégrés ont un rang meilleur ou égal. <strong>Plus le pourcentage est bas, plus l'école est difficile d'accès.</strong></li>
+				<li><strong>Dernier intégré</strong> : le rang du dernier candidat intégré, sensible aux désistements. Pour l'afficher, on additionne le nombre d'intégrés des données où ce rang est publié et cohérent (au moins égal au rang médian) : ce total doit représenter au moins 90&nbsp;% de tous les intégrés retenus. Par exemple, sur 100 intégrés, les données valides doivent en compter au moins 90. Ce seuil ne concerne pas le rang rapporté au nombre d'inscrits. Si plusieurs années ou formations sont regroupées, le rang et le pourcentage du dernier intégré sont calculés uniquement avec ces données valides. Le nombre d'inscrits affiché, lui, reste la moyenne pondérée de toutes les données retenues. Si le seuil n'est pas atteint, l'école reste affichée, mais sans rang du dernier intégré.</li>
+				<li><strong>Tri</strong> : le tri initial utilise le dernier intégré si au moins une école a cette valeur. Sinon, il utilise le rang médian. Le plus petit pourcentage apparaît en premier. Les boutons permettent de choisir le critère et d'inverser l'ordre. Les valeurs égales partagent le même rang. Les écoles sans valeur pour le critère choisi restent en fin de tableau, sans rang.</li>
+				<li><strong>Intégrés</strong> : pour une année choisie, le nombre total d'intégrés sur les formations retenues. Pour toutes les années, la moyenne annuelle sur les années avec données retenues. Une école doit compter au moins <?php echo INTEGRES_MINIMUM; ?> intégrés au total sur la période sélectionnée pour apparaître. Les résultats correspondant à moins de 5 intégrés au total sont grisés, car peu représentatifs.</li>
+				<li><strong>Regroupements</strong> : quand plusieurs années ou formations d'une même école et d'un même concours sont regroupées, les rangs, le nombre d'inscrits et les pourcentages sont des moyennes pondérées par le nombre d'intégrés. Les pourcentages sont d'abord calculés pour chaque ligne de données puis moyennés : ils peuvent donc différer du quotient des deux valeurs moyennes affichées. Le rang affiché n'est alors pas la médiane recalculée sur l'ensemble des candidats regroupés.</li>
+				<li><strong>Astérisque</strong> (*) : pour les ENS, les classés portent sur les candidats fonctionnarisables alors que les inscrits portent sur tous les candidats. Le pourcentage est à interpréter avec prudence.</li>
 			</ul>
 
 			<h2 class="h6 mt-3">2. Ne comparer que des écoles du même concours</h2>
-			<p>Un pourcentage n'a de sens que dans la liste de candidats d'un concours. D'un concours à l'autre, la même place ne veut pas dire le même niveau : les candidats choisissent leurs concours, et une banque réservée à des candidats ambitieux n'a pas le même public qu'un concours ouvert à tous. C'est pourquoi un seul concours est affiché à la fois, à une exception près : Mines-Ponts et Mines-Télécom, qui partagent leurs écrits, peuvent être affichés ensemble (les oraux et les classements restent distincts, la comparaison entre les deux n'est qu'approximative). Même au sein d'un concours, <strong>les écoles voisines se chevauchent</strong> : le dernier intégré d'une école peut être proche du rang médian de l'école juste en dessous. Un petit écart n'est pas une différence de valeur entre les élèves.</p>
+			<p>Un pourcentage se rapporte à la liste des inscrits du concours : une même place n'a donc pas la même signification d'un concours à l'autre. Un seul concours est affiché à la fois, sauf le choix commun Mines-Ponts et Mines-Télécom. Ces deux concours partagent leurs écrits, mais pas leurs oraux ni leurs classements. Chaque rang reste rapporté aux inscrits de son propre concours et leur comparaison est approximative. Même dans un concours, <strong>les écoles voisines se chevauchent</strong> : un petit écart ne signifie pas une différence de valeur entre les élèves.</p>
 
 			<h2 class="h6 mt-3">3. Les filtres</h2>
 			<ul>
-				<li><strong>Filière</strong> et <strong>Concours</strong> : les concours proposés sont ceux qui ont des résultats pour la filière et l'année choisies, du plus gros au plus petit. Le nombre d'inscrits est indiqué à côté.</li>
-				<li><strong>Année du concours</strong> : une année, ou toutes les années (moyenne pondérée par les intégrés, plus stable).</li>
-				<li><strong>Spécialité</strong> : ne garde que les écoles qui proposent au moins une spécialité du domaine choisi (un domaine général reprend ses sous-domaines). Le pourcentage reste celui du recrutement de l'école dans sa filière, pas celui de la spécialité. Les écoles dont les spécialités ne sont pas référencées sur le site n'apparaissent pas.</li>
+				<li><strong>Filière</strong> et <strong>Concours</strong> : seuls les concours avec des données utilisables pour la filière et la période choisies sont proposés. Ils sont classés selon le nombre maximal d'inscrits observé sur cette période. Ce nombre figure entre parenthèses.</li>
+				<li><strong>Année du concours</strong> : une année ou toutes les années. Dans ce dernier cas, les mesures sont agrégées par moyenne pondérée par les intégrés. Le nombre d'intégrés est affiché en moyenne par année.</li>
+				<li><strong>Spécialité</strong> : ne conserve que les écoles ayant au moins une spécialité référencée dans le domaine choisi ou l'un de ses sous-domaines. Les indicateurs restent calculés sur le recrutement de l'école dans la filière et le concours choisis, pas sur la spécialité. Les écoles dont les spécialités ne sont pas référencées n'apparaissent pas.</li>
 			</ul>
 
 			<h2 class="h6 mt-3">4. Ce qui est écarté</h2>
 			<ul>
-				<li>les concours <strong>Inter-Filière</strong> (par exemple Polytech), dont le rang porte sur toutes les filières à la fois, et les concours ou formations réservés aux candidats étrangers ;</li>
-				<li>les lignes dont le rang médian dépasse le nombre d'inscrits, et les « derniers intégrés » meilleurs que le rang médian (incohérents) ;</li>
-				<li>les lignes où moins de <?php echo (int) round(PART_CLASSES_MINIMUM * 100); ?> % des admissibles sont classés (Avenir Prépas, Banque CCINP, « autres écoles » E3A...) : un « 6<sup>e</sup> sur 17 classés » n'a aucun rapport avec le nombre d'inscrits.</li>
+				<li>Les données sans école rattachée, sans intégrés, sans rang médian ou sans nombre d'inscrits, ainsi que celles dont le rang médian dépasse le nombre d'inscrits.</li>
+				<li>Les concours <strong>Inter-Filière</strong> (par exemple Polytech), dont le rang porte sur plusieurs filières, et les concours ou formations réservés aux candidats étrangers.</li>
+				<li>Quand le nombre d'admissibles est renseigné, les données où moins de <?php echo (int) round(PART_CLASSES_MINIMUM * 100); ?> % des admissibles sont classés (Avenir Prépas, Banque CCINP, « autres écoles » E3A...) : un « 6<sup>e</sup> sur 17 classés » n'est pas comparable à un rang parmi tous les inscrits.</li>
 			</ul>
+			<p>Un dernier rang absent, nul ou meilleur que le rang médian est ignoré pour le calcul du dernier intégré, mais n'exclut pas les autres données de l'école.</p>
 
 			<h2 class="h6 mt-3">5. Pour comparer les filières d'une même école</h2>
-			<p>Partez de la fiche de l'école (double-clic sur une ligne), onglet <em>Admissions</em> : elle montre par quelles filières l'école recrute et les résultats de chacune. Les pourcentages de filières différentes ne sont pas directement comparables : les candidats et les concours diffèrent.</p>
+			<p>Partez de la fiche de l'école (double-clic sur une ligne), onglet <em>Admissions</em> : elle montre par quelles filières l'école recrute et les résultats de chacune. Les pourcentages de filières différentes ne sont pas directement comparables, car les candidats et les concours diffèrent.</p>
 			<br>
 		</div>
 
-		<!-- choix de la filière, du concours et de l'année -->
-		<form method="get" class="row g-2 align-items-end" style="margin-bottom:20px;" aria-label="Choix de la filière, du concours et de l'année">
-			<div class="col-auto">
-				<label for="filiere" class="form-label mb-0">Filière</label>
-				<select id="filiere" name="filiere" class="form-select" onchange="this.form.submit()">
-				<?php
-					$filieresAffichees = ["mp" => "MP", "mpi" => "MPI", "pc" => "PC", "psi" => "PSI", "pt" => "PT", "tsi" => "TSI", "bcpst" => "BCPST", "tb" => "TB", "tpc" => "TPC"];
-					foreach ($filieresAffichees as $code => $libelle) {
-						echo "<option value='" . $code . "'" . ($code === $filiere ? " selected" : "") . ">" . $libelle . "</option>";
-					}
-				?>
-				</select>
-			</div>
-			<div class="col-auto">
-				<label for="concours" class="form-label mb-0">Concours</label>
-				<select id="concours" name="concours" class="form-select" onchange="this.form.submit()">
-				<?php
-					foreach ($optionsConcours as $nomOption => $inscritsOption) {
-						echo "<option value='" . escapeHtml($nomOption) . "'" . ($nomOption === $concoursChoisi ? " selected" : "") . ">"
-							. escapeHtml($nomOption) . " (" . ($an === "toutes" ? "jusqu'à " : "") . formater($inscritsOption, 0) . " inscrits)</option>";
-					}
-				?>
-				</select>
-			</div>
-			<div class="col-auto">
-				<label for="an" class="form-label mb-0">Année du concours</label>
-				<select id="an" name="an" class="form-select" onchange="this.form.submit()">
-				<?php
-					foreach ($allowed_years as $annee) {
-						$texte = ($annee === "toutes") ? "Toutes les années" : $annee;
-						echo "<option value='" . $annee . "'" . ($annee === $an ? " selected" : "") . ">" . $texte . "</option>";
-					}
-				?>
-				</select>
-			</div>
-			<div class="col-auto">
-				<label for="domaine" class="form-label mb-0">Spécialité</label>
-				<select id="domaine" name="domaine" class="form-select" onchange="this.form.submit()">
-					<option value="0">&mdash; Toutes les spécialités &mdash;</option>
-				<?php
-					foreach ($listeDomaines as $ligneDomaine) {
-						$estEnfant = !empty($ligneDomaine['IdParent']);
-						echo "<option value='" . (int) $ligneDomaine['IdDomaine'] . "'" . ((int) $ligneDomaine['IdDomaine'] === $domaineChoisi ? " selected" : "") . ">"
-							. ($estEnfant ? "&nbsp;&nbsp;&nbsp;&rarr; " : "") . escapeHtml($ligneDomaine['Domaine']) . "</option>";
-					}
-				?>
-				</select>
-			</div>
-			<noscript><div class="col-auto"><button type="submit" class="btn btn-primary">Afficher</button></div></noscript>
-		</form>
+		<!-- choix de la filière, du concours, de l'année et de la spécialité -->
+		<div class="border bg-light p-2 mb-3">
+			<h2 class="h4 text-start">Critères de recherche</h2>
+			<form method="get" aria-label="Choix de la filière, du concours, de l'année et de la spécialité">
+				<div class="row align-items-center">
+					<div class="col-lg-1"></div>
+					<div class="col-md-3 col-lg-2">
+						<label for="filiere" class="form-label mb-0">Filière :</label>
+					</div>
+					<div class="col-md-9 col-lg-8">
+						<select id="filiere" name="filiere" class="form-select" onchange="this.form.submit()">
+							<?php
+								$filieresAffichees = ["mp" => "MP", "mpi" => "MPI", "pc" => "PC", "psi" => "PSI", "pt" => "PT", "tsi" => "TSI", "bcpst" => "BCPST", "tb" => "TB", "tpc" => "TPC"];
+								foreach ($filieresAffichees as $code => $libelle) {
+									echo "<option value='" . $code . "'" . ($code === $filiere ? " selected" : "") . ">" . $libelle . "</option>";
+								}
+							?>
+						</select>
+					</div>
+					<div class="col-lg-1"></div>
+				</div>
+				<div class="row align-items-center mt-2">
+					<div class="col-lg-1"></div>
+					<div class="col-md-3 col-lg-2">
+						<label for="concours" class="form-label mb-0">Concours :</label>
+					</div>
+					<div class="col-md-9 col-lg-8">
+						<select id="concours" name="concours" class="form-select" onchange="this.form.submit()">
+							<?php
+								foreach ($optionsConcours as $nomOption => $inscritsOption) {
+									echo "<option value='" . escapeHtml($nomOption) . "'" . ($nomOption === $concoursChoisi ? " selected" : "") . ">"
+										. escapeHtml($nomOption) . " (" . ($an === "toutes" ? "jusqu'à " : "") . formater($inscritsOption, 0) . " inscrits)</option>";
+								}
+							?>
+						</select>
+					</div>
+					<div class="col-lg-1"></div>
+				</div>
+				<div class="row align-items-center mt-2">
+					<div class="col-lg-1"></div>
+					<div class="col-md-3 col-lg-2">
+						<label for="an" class="form-label mb-0">Année du concours :</label>
+					</div>
+					<div class="col-md-9 col-lg-8">
+						<select id="an" name="an" class="form-select" onchange="this.form.submit()">
+							<?php
+								foreach ($allowed_years as $annee) {
+									$texte = ($annee === "toutes") ? "Toutes les années" : $annee;
+									echo "<option value='" . $annee . "'" . ($annee === $an ? " selected" : "") . ">" . $texte . "</option>";
+								}
+							?>
+						</select>
+					</div>
+					<div class="col-lg-1"></div>
+				</div>
+				<div class="row align-items-center mt-2">
+					<div class="col-lg-1"></div>
+					<div class="col-md-3 col-lg-2">
+						<label for="domaine" class="form-label mb-0">Spécialité :</label>
+					</div>
+					<div class="col-md-9 col-lg-8">
+						<select id="domaine" name="domaine" class="form-select" onchange="this.form.submit()">
+							<option value="0">&mdash; Toutes les spécialités &mdash;</option>
+							<?php
+								foreach ($listeDomaines as $ligneDomaine) {
+									$estEnfant = !empty($ligneDomaine['IdParent']);
+									echo "<option value='" . (int) $ligneDomaine['IdDomaine'] . "'" . ((int) $ligneDomaine['IdDomaine'] === $domaineChoisi ? " selected" : "") . ">"
+										. ($estEnfant ? "&nbsp;&nbsp;&nbsp;&rarr; " : "") . escapeHtml($ligneDomaine['Domaine']) . "</option>";
+								}
+							?>
+						</select>
+					</div>
+					<div class="col-lg-1"></div>
+				</div>
+				<noscript><div class="row"><div class="col-12 text-center mt-3"><button type="submit" class="btn btn-primary">Afficher</button></div></div></noscript>
+			</form>
+			<?php if ($concoursChoisi !== "" && !$minesReunies): ?>
+				<p class="small text-secondary mt-3 mb-0">Rangs rapportés aux inscrits du concours « <?php echo escapeHtml($concoursChoisi); ?> ». Ces pourcentages ne se comparent qu'entre écoles de ce concours, et ne sont pas une probabilité d'admission. Les écoles voisines se chevauchent : un petit écart n'est pas significatif.</p>
+			<?php endif; ?>
+		</div>
 	</header>
 
+	<br/>
 	<main class='container'>
 	<?php
 		try {
@@ -290,6 +323,7 @@
 			}
 		}
 
+		echo "<div class='border bg-white p-2 mb-3'>";
 		if (empty($lignes)) {
 			echo "<div class='alert alert-info'>Aucune école n'a au moins " . INTEGRES_MINIMUM . " intégrés avec un rang médian publié en " . escapeHtml($libelleFiliere)
 				. ($concoursChoisi !== "" ? " pour « " . escapeHtml($concoursChoisi) . " »" : "")
@@ -313,9 +347,6 @@
 			if ($minesReunies) {
 				echo "<div class='alert alert-warning py-2'>Mines-Ponts et Mines-Télécom partagent les <strong>mêmes écrits</strong>, mais <strong>pas les oraux ni le classement</strong> : chaque rang est rapporté aux inscrits de son propre concours, sans aucune correction. "
 					. "D'un concours à l'autre, les pourcentages ne se comparent donc <strong>qu'approximativement</strong>. Ce ne sont pas des probabilités d'admission.</div>";
-			} else {
-				echo "<div class='alert alert-secondary py-2'>Rangs rapportés aux inscrits du concours <strong>« " . escapeHtml($concoursChoisi) . " »</strong>. "
-					. "Ces pourcentages ne se comparent <strong>qu'entre écoles de ce concours</strong>, et ne sont pas une probabilité d'admission. Les écoles voisines se chevauchent : un petit écart n'est pas significatif.</div>";
 			}
 			echo "<h2 class='h5'>" . count($lignes) . " écoles en " . escapeHtml($libelleFiliere) . " &ndash; " . escapeHtml($concoursChoisi) . " &ndash; concours " . escapeHtml($anneeLibelle)
 				. ($domaineChoisi > 0 ? " &ndash; spécialité " . escapeHtml($nomDomaine) : "") . "</h2>";
@@ -323,12 +354,12 @@
 			echo "<caption style='caption-side:top;'><small>Double cliquer &nbsp;<i class='bi bi-cursor-fill' aria-hidden='true'></i>&nbsp; sur une école pour voir ses statistiques d'admissions.";
 			echo "<br>Cliquer sur le bouton pour télécharger le tableau au format CSV : </small><button type='button' class='btn btn-secondary btn-sm' onclick='tableToCSV(" . $idTableau . ")'><i class='bi bi-download'></i> csv</button></caption>";
 			echo "<thead class='text-center'><tr>";
-			echo "<th>&nbsp;Rang&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Classement sur le critère dont le bouton &darr; est en bleu. Les valeurs égales partagent le même rang ; les écoles sans valeur sont en fin de tableau, sans rang.'></i></th>";
+			echo "<th>&nbsp;Rang&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Classement sur le critère dont le bouton &darr; est en bleu. Les valeurs égales partagent le même rang. Les écoles sans valeur sont en fin de tableau, sans rang.'></i></th>";
 			echo "<th>&nbsp;Ecole&nbsp;</th>";
 			if ($minesReunies) echo "<th>&nbsp;Concours&nbsp;</th>";
 			echo "<th>&nbsp;<button type='button' class='btn btn-secondary btn-sm' data-tri='mediane' title='Trier par rang médian' onclick='trierAccessibilite(this)'>&darr;</button>&nbsp;&nbsp;Rang médian des intégrés&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Rang du candidat médian parmi les intégrés, nombre d&apos;inscrits du concours et pourcentage. Plus le pourcentage est bas, plus l&apos;école est difficile d&apos;accès.'></i></th>";
 			echo "<th>&nbsp;<button type='button' class='btn btn-secondary btn-sm' data-tri='dernier' title='Trier par dernier intégré' onclick='trierAccessibilite(this)'>&darr;</button>&nbsp;&nbsp;Dernier intégré&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Rang du dernier candidat admis, même présentation. Indique jusqu&apos;où l&apos;on peut descendre pour entrer, mais il est sensible aux désistements. Vide s&apos;il n&apos;est pas publié pour au moins 90 % des intégrés.'></i></th>";
-			echo "<th>&nbsp;" . $libelleIntegres . "&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Nombre d&apos;intégrés (moyenne par année sur toutes les années). Sur la période, moins de " . INTEGRES_MINIMUM . " : l&apos;école n&apos;est pas affichée ; moins de 5 : valeur fragile.'></i></th>";
+			echo "<th>&nbsp;" . $libelleIntegres . "&nbsp;<br><i class='bi bi-info-circle-fill' data-bs-toggle='tooltip' data-bs-html='true' title='Nombre d&apos;intégrés (moyenne par année sur toutes les années). Sur la période, moins de " . INTEGRES_MINIMUM . " : l&apos;école n&apos;est pas affichée. Moins de 5 : valeur fragile.'></i></th>";
 			echo "</tr></thead><tbody>";
 
 			$rang = 0;
@@ -359,6 +390,7 @@
 			}
 			echo "</tbody></table>";
 		}
+		echo "</div>";
 
 		$db = null;
 	?>

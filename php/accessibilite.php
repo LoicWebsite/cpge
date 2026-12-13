@@ -135,7 +135,7 @@ function afficherComparaisonFilieres(PDO $db, string $ecoleCanonique): void {
 	echo "<h2 class='h6 text-center' id='titre-comparaison-filieres'>Par quelles filières l'école recrute-t-elle ?</h2>";
 	// pas de classe Bootstrap « table » : elle efface le fond violet des en-têtes écrits en blanc
 	echo "<div class='table-responsive mb-2'><table class='table-filiere'>";
-	echo "<thead class='text-center'><tr><th>Filière</th><th>Rang médian des intégrés</th><th>Dernier intégré</th><th>Places par an</th><th>Intégrés par an</th></tr></thead><tbody>";
+	echo "<thead class='text-center'><tr><th>Filière</th><th>Rang médian des intégrés</th><th>Dernier intégré</th><th>Places par an</th><th>Intégrés par an&nbsp;<i class='bi bi-info-circle-fill' tabindex='0' aria-label='Explication du nombre d’intégrés par an' data-bs-toggle='tooltip' data-bs-placement='top' title='Moyenne annuelle du nombre d&apos;intégrés dans cette filière, toutes les formations et tous les statuts de l&apos;établissement confondus (étudiant, apprentissage, etc.).'></i></th></tr></thead><tbody>";
 	foreach ($lignes as $ligne) {
 		$peu = ((int) $ligne['Integres'] < INTEGRES_MINIMUM);
 		echo "<tr" . ($peu ? " class='text-secondary'" : "") . ">";
@@ -148,7 +148,7 @@ function afficherComparaisonFilieres(PDO $db, string $ecoleCanonique): void {
 		echo "</tr>";
 	}
 	echo "</tbody></table></div>";
-	echo "<p class='small text-secondary mb-0'>Moyennes sur toutes les années publiées (rangs pondérés par les intégrés ; places et intégrés par année). "
+	echo "<p class='small text-secondary mb-0'>Moyennes sur toutes les années publiées (rangs pondérés par les intégrés). Places et intégrés sont ramenés à une moyenne par année. "
 		. "<strong>Ces pourcentages ne sont pas directement comparables d'une filière à l'autre</strong> : les candidats et les concours diffèrent, "
 		. "et le nombre d'inscrits aussi. Ils indiquent où se situent les intégrés dans la liste de leur concours, pas une probabilité d'admission.</p>";
 	echo "</section>";

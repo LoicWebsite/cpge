@@ -155,10 +155,10 @@
 			// Voies de recrutement de l'école, avec le rang médian et le dernier intégré de chacune
 			// (affiché seulement si l'école recrute par au moins deux filières).
 			afficherComparaisonFilieres($db, $ecoleCanonique);
-			// Le label « Filière » est en ligne avec les boutons (et non au-dessus)
+			// Le label « Détail par filière » est en ligne avec les boutons (et non au-dessus)
 			// pour réduire l'empilement vertical de l'en-tête de l'onglet.
 			echo "<div class='d-flex flex-wrap align-items-center justify-content-center gap-2 mb-3'>";
-			echo "<span class='small text-secondary' id='titre-filieres-admissions'>Filière&nbsp;:</span>";
+			echo "<span class='small text-secondary' id='titre-filieres-admissions'>Détail par filière&nbsp;:</span>";
 			echo "<div class='nav nav-pills filieres-admissions' id='filieres-admissions' role='tablist' aria-labelledby='titre-filieres-admissions'>";
 			foreach ($filieresEcole as $cle) {
 				$id = 'admissions-' . $cle;

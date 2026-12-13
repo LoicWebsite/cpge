@@ -65,7 +65,7 @@ elseif ($onglet === 'salaire') {
 	echo "<p class='text-muted text-center'><small>Salaire mensuel net en équivalent temps plein, mesuré 12, 18, 24 et 30 mois après le diplôme.</small></p>";
 	echo "<details class='mb-3 salaire-donnees'><summary>À propos des données</summary>";
 	echo "<p class='small mt-2 mb-2'>Données agrégées des formations d'ingénieurs de l'établissement, non spécifiques au diplôme consulté.</p>";
-	echo "<p class='small mb-0'>Source : dispositif InserSup du Ministère de l'Enseignement supérieur. Q1 : 25 % des diplômés gagnent moins ; médiane : 50 % gagnent moins ; Q3 : 75 % gagnent moins. <a href='https://data.enseignementsup-recherche.gouv.fr/explore/assets/fr-esr-insersup/' target='_blank' rel='noopener'>Source officielle</a>.</p></details>";
+	echo "<p class='small mb-0'>Source : dispositif InserSup du Ministère de l'Enseignement supérieur. Q1 : 25 % des diplômés gagnent moins. Médiane : 50 % gagnent moins. Q3 : 75 % gagnent moins. <a href='https://data.enseignementsup-recherche.gouv.fr/explore/assets/fr-esr-insersup/' target='_blank' rel='noopener'>Source officielle</a>.</p></details>";
 	echo "<div style='position:relative;max-width:900px;margin:20px auto;'><canvas id='canvas-salaire-detail'></canvas></div>";
 	echo "<div id='zone-tableau-salaire-detail' class='mt-4' style='overflow-x:auto;'></div>";
 	echo "<div id='erreur-salaire-detail' class='alert alert-info d-none mt-3'></div>";
