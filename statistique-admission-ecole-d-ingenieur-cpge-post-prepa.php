@@ -93,6 +93,12 @@
 					</a>
 				</div>
 				<div class="col-md-6">
+					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="statistique-attractivite-ecoles.php">
+						<h3 class="h5"><i class="bi bi-clipboard2-heart" aria-hidden="true"></i>&nbsp; Quelles écoles les candidats préfèrent-ils ?</h3>
+						<p class="mb-0">Découvrez l'attractivité des formations selon les choix des candidats admis dans plusieurs écoles (données 2024).</p>
+					</a>
+				</div>
+				<div class="col-md-6">
 					<a class="accueil-question d-block h-100 p-3 p-md-4 border rounded bg-light text-dark text-decoration-none" href="salaire-ingenieur-cpge-post-prepa.php">
 						<h3 class="h5"><i class="bi bi-cash-stack" aria-hidden="true"></i>&nbsp; Quels salaires après une école d'ingénieurs ?</h3>
 						<p class="mb-0">Consultez les salaires des diplômés en début de carrière.</p>
