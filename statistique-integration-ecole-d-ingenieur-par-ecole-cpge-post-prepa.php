@@ -12,7 +12,7 @@
 		include "php/favicon.php";
 	?>
     
-    <title>Critères admissions en écoles d'ingénieurs</title>
+    <title>Admissions en écoles d'ingénieurs : recherche par école</title>
     
 	<?php
 		// styles nécessaires à l'application (bootstrap + fontawasome + ECN)

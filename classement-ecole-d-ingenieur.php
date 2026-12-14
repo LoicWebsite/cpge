@@ -14,7 +14,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Classement des écoles d'ingénieurs post prépa CPGE">
+    <meta name="description" content="Consultez les classements des écoles d'ingénieurs après prépa : résultats DAUR, Le Figaro et L'Etudiant, avec leurs méthodes.">
 		<!-- Canonical fixe: URL de référence de la page classement. -->
 		<link rel="canonical" href="https://loic.website/CPGE/classement-ecole-d-ingenieur.php" />
 

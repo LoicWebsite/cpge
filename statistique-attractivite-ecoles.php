@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Liste des écoles classées par attractivité selon les étudiants">
+    <meta name="description" content="Découvrez l'attractivité des écoles d'ingénieurs après prépa selon DAUR : un classement fondé sur les préférences des candidats.">
         <!-- Canonical fixe: tri géré côté client, une seule URL canonique. -->
         <link rel="canonical" href="https://loic.website/CPGE/statistique-attractivite-ecoles.php" />
 
     <?php
         include "php/favicon.php";
     ?>
-    <title>Attractivité des ecoles d'ingénieurs</title>
+    <title>Attractivité des écoles d'ingénieurs</title>
     <?php
         include "php/style.php";
     ?>

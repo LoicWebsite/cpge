@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Liste des écoles par spécialité proposée post prépa CPGE">
+    <meta name="description" content="Recherchez les écoles d'ingénieurs après prépa selon les spécialités proposées et découvrez les formations correspondant à vos centres d'intérêt.">
 		<!-- Canonical fixe: URL de référence de la page spécialités. -->
 		<link rel="canonical" href="https://loic.website/CPGE/statistique-integration-ecole-d-ingenieur-par-specialite-cpge-post-prepa.php" />
 
