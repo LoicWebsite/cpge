@@ -11,6 +11,67 @@
 		include "php/favicon.php";
 	?>
  
+	<!-- Open Graph / Facebook / Discord / WhatsApp -->
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://loic.website/CPGE/statistique-admission-ecole-d-ingenieur-cpge-post-prepa.php" />
+	<meta property="og:title" content="Choisir son école d'ingénieurs après une prépa (CPGE) | Statistiques SCEI" />
+	<meta property="og:description" content="Comparez les statistiques d'admission (2016-2026), rangs du dernier admis, spécialités, classements, attractivité et salaires des écoles d'ingénieurs post-CPGE." />
+	<meta property="og:locale" content="fr_FR" />
+	<!-- Remplacez l'URL ci-dessous par une vraie image (format idéal : 1200x630 px) -->
+	<meta property="og:image" content="https://loic.website/CPGE/image/cpge.jpg" />
+
+	<!-- Twitter / X -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Choisir son école d'ingénieurs après une prépa (CPGE)" />
+	<meta name="twitter:description" content="Comparez les admissions, classements, spécialités et salaires des écoles d'ingénieurs accessibles après une CPGE scientifique." />
+	<meta name="twitter:image" content="https://loic.website/CPGE/image/cpge.jpg" />
+
+	<!-- Schema.org JSON-LD -->
+	<script type="application/ld+json">
+	{
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+		"@type": "WebSite",
+		"@id": "https://loic.website/CPGE/#website",
+		"url": "https://loic.website/CPGE/",
+		"name": "Statistiques admissions en écoles d'ingénieurs (CPGE)",
+		"description": "Outil gratuit et bénévole pour aider les étudiants en prépa scientifique à choisir leur école d'ingénieurs et préparer leurs vœux SCEI : statistiques d'admission, spécialités, classements, attractivité et salaires.",
+		"inLanguage": "fr-FR",
+		"author": {
+			"@type": "Person",
+			"name": "Loïc"
+		}
+		},
+		{
+		"@type": "Dataset",
+		"@id": "https://loic.website/CPGE/#dataset",
+		"name": "Statistiques d'admissions en écoles d'ingénieurs post-CPGE (2016-2026)",
+		"description": "Données d'admission, rangs des derniers admis, spécialités, classements, attractivité, accessibilité et salaires des diplômés des écoles d'ingénieurs accessibles après une prépa scientifique (MP, PC, PSI, MPI, TSI, BCPST). Sources : SCEI, CTI et rapports des concours.",
+		"url": "https://loic.website/CPGE/",
+		"license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+		"inLanguage": "fr-FR",
+		"temporalCoverage": "2016/2026",
+		"isAccessibleForFree": true,
+		"creator": {
+			"@type": "Person",
+			"name": "Loïc"
+		},
+		"keywords": [
+			"CPGE",
+			"prépa scientifique",
+			"écoles d'ingénieurs",
+			"SCEI",
+			"statistiques d'admission",
+			"rang du dernier admis",
+			"classement écoles d'ingénieurs",
+			"salaires ingénieurs"
+		]
+		}
+	]
+	}
+	</script>
+
  	<style>
 		ul {list-style-type: none;}
 		.accueil-question {transition: border-color .2s, box-shadow .2s;}
