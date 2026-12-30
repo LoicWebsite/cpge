@@ -163,12 +163,57 @@ th {
 }
 
 .thermo-barre {
+	position: relative;
 	display: flex;
 	height: 22px;
 	border: 1px solid #adb5bd;
 	border-radius: 11px;
 	overflow: hidden;
 	background: #e9ecef;
+}
+
+.thermo-mediane-hors-echelle {
+	margin-bottom: .25rem;
+	color: #343a40;
+	font-size: .85rem;
+}
+
+.thermo-avec-mediane {
+	margin-inline: 2rem;
+}
+
+.thermo-mediane {
+	position: relative;
+	height: 2.6rem;
+	color: #343a40;
+	font-size: .85rem;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.thermo-mediane-libelle {
+	position: absolute;
+	top: 0;
+	left: clamp(min(3.75rem, 50%), var(--pos), max(50%, 100% - 3.75rem));
+	width: min(7.5rem, 100%);
+	transform: translateX(-50%);
+}
+
+.thermo-mediane-valeur {
+	position: absolute;
+	bottom: 0;
+	left: var(--pos);
+	transform: translateX(-50%);
+}
+
+.thermo-mediane-repere {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: #fff;
+	box-shadow: 0 0 0 1px #343a40;
+	transform: translateX(-50%);
 }
 
 .thermo-zone {

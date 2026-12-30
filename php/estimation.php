@@ -90,7 +90,7 @@ function pourcentageLargeur(float $part, float $total): string {
 // porte le sens, la couleur seule ne suffit jamais. Sans maximum fiable (concours interfilière,
 // classés inconnus), seule la légende est affichée : pas de barre pour ne pas suggérer une
 // précision que l'on n'a pas.
-function afficherThermometreDernier(array $estimation, bool $avecLien = true): void {
+function afficherThermometreDernier(array $estimation, bool $avecLien = true, ?int $rangMedian = null): void {
 	if ($estimation['statut'] === 'exact') {
 		return;
 	}
@@ -104,15 +104,35 @@ function afficherThermometreDernier(array $estimation, bool $avecLien = true): v
 
 	if ($plafond !== null && $plafond > 0) {
 		$fin = $milieu !== null ? $milieu : $plancher;
+		$medianeDisponible = $rangMedian !== null && $rangMedian > 0;
+		$medianeDansEchelle = $medianeDisponible && $rangMedian <= $plafond;
 		$texteAlternatif = "Admission assurée jusqu'au rang " . formater($plancher, 0)
 			. ($milieu !== null ? ", environ 3 chances sur 4 jusqu'au rang " . formater($milieu, 0) : "")
 			. " et impossible au-delà du rang " . formater($plafond, 0) . ".";
+		if ($medianeDisponible) {
+			$texteAlternatif .= " Rang médian des admis : " . formater($rangMedian, 0)
+				. ($medianeDansEchelle ? "." : " (hors échelle).");
+			if (!$medianeDansEchelle) {
+				echo "<div class='thermo-mediane-hors-echelle'>Rang médian : "
+				   . escapeHtml(formater($rangMedian, 0)) . " (hors échelle)</div>";
+			}
+		}
+		echo "<div class='thermo-graphique" . ($medianeDansEchelle ? " thermo-avec-mediane" : "") . "'>";
+		if ($medianeDansEchelle) {
+			$positionMediane = pourcentageLargeur($rangMedian, $plafond);
+			echo "<div class='thermo-mediane' style='--pos:" . $positionMediane . "%'>"
+			   . "<span class='thermo-mediane-libelle'>Rang médian</span>"
+			   . "<span class='thermo-mediane-valeur'>" . escapeHtml(formater($rangMedian, 0)) . "</span></div>";
+		}
 		echo "<div class='thermo-barre' role='img' aria-label='" . escapeHtml($texteAlternatif) . "'>";
 		echo "<span class='thermo-zone thermo-assure' style='width:" . pourcentageLargeur($plancher, $plafond) . "%'></span>";
 		if ($milieu !== null) {
 			echo "<span class='thermo-zone thermo-probable' style='width:" . pourcentageLargeur($milieu - $plancher, $plafond) . "%'></span>";
 		}
 		echo "<span class='thermo-zone thermo-incertain' style='width:" . pourcentageLargeur($plafond - $fin, $plafond) . "%'></span>";
+		if ($medianeDansEchelle) {
+			echo "<span class='thermo-mediane-repere' aria-hidden='true' style='left:" . $positionMediane . "%'></span>";
+		}
 		echo "</div>";
 		// Échelle : trait + nombre au début, au minimum garanti (frontière de la zone assurée) et au maximum.
 		// Les valeurs sont aussi dans la légende et l'alternative textuelle.
@@ -121,6 +141,7 @@ function afficherThermometreDernier(array $estimation, bool $avecLien = true): v
 		   . "<i class='thermo-repere' style='left:var(--pos);margin-left:-1px'></i><span class='thermo-minimum'>" . escapeHtml(formater($plancher, 0)) . "</span>"
 		   . "<i class='thermo-repere' style='right:0'></i><span class='thermo-fin'>" . escapeHtml(formater($plafond, 0)) . "</span>"
 		   . "</div>";
+		echo "</div>";
 	}
 
 	echo "<ul class='thermo-legende list-unstyled mb-2'>";

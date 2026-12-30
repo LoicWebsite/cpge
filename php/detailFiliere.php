@@ -413,7 +413,7 @@ function afficherFiliere(string $filiere, array $parFormations, string $ecole = 
 			echo "</div>";
 
 			if ($estimationDerniere !== null) {
-				afficherThermometreDernier($estimationDerniere);
+				afficherThermometreDernier($estimationDerniere, true, (int) $derniere['RangMedian']);
 			}
 
 			afficherTableauHistorique(

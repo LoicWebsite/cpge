@@ -145,8 +145,8 @@ $libelles = libellesFilieres();
 				<?php if ($estimationExemple !== null): ?>
 					<div class="exemple-estimation" role="group" aria-label="Exemple">
 						<span class="exemple-etiquette">Exemple</span>
-						<p class="exemple-legende">Centrale Méditerranée, MP, concours <?php echo escapeHtml($exemple['An']); ?> · <?php echo escapeHtml(formater($exemple['Integre'], 0)); ?> admis, rang médian <?php echo escapeHtml(formater($exemple['RangMedian'], 0)); ?></p>
-						<?php afficherThermometreDernier($estimationExemple, false); ?>
+						<p class="exemple-legende">Centrale Méditerranée, MP, concours <?php echo escapeHtml($exemple['An']); ?> · <?php echo escapeHtml(formater($exemple['Integre'], 0)); ?> admis</p>
+						<?php afficherThermometreDernier($estimationExemple, false, (int) $exemple['RangMedian']); ?>
 					</div>
 				<?php endif; ?>
 			<?php endif; ?>
@@ -177,7 +177,7 @@ $libelles = libellesFilieres();
 				<div id="methode-milieu" class="accordion-collapse collapse" data-bs-parent="#accordeon-methode"><div class="accordion-body">
 					<p>Pour les écoles dont le rang du dernier était publié, on peut mesurer de combien il dépasse le rang médian : c'est l'<em>écart relatif</em>, (dernier − médian) / médian. On a rassemblé toutes ces mesures<?php if ($donnees !== null): ?> (<?php echo escapeHtml(formater($donnees['lignes_calibrage'], 0)); ?> lignes, de <?php echo escapeHtml($donnees['annee_min']); ?> à <?php echo escapeHtml($donnees['annee_max']); ?>)<?php endif; ?> et cherché l'écart <strong>dépassé trois fois sur quatre</strong> : c'est le coefficient <em>c25</em> (le quartile inférieur).</p>
 					<p class="formule">milieu = rang médian × (1 + c25)</p>
-					<p>À ce rang, le dernier admis s'est trouvé au-dessus dans environ trois cas sur quatre : un candidat classé là aurait donc été admis environ trois fois sur quatre. Plus le rang est élevé, moins les chances sont grandes ; c'est pourquoi on retient le quartile <em>inférieur</em> pour rassurer à bon escient.</p>
+					<p>Le rang du dernier admis était supérieur à ce rang dans environ trois cas sur quatre : un candidat classé là aurait donc été admis environ trois fois sur quatre. Plus le rang est élevé, moins les chances sont grandes ; c'est pourquoi on retient le quartile <em>inférieur</em> pour rassurer à bon escient.</p>
 					<ul>
 						<li>Le milieu n'est <strong>jamais en dessous du minimum</strong> ni au-dessus du nombre de classés.</li>
 						<li>Quand il ne dépasse pas le minimum, il n'est <strong>pas affiché</strong> : le minimum garanti est déjà plus haut. C'est fréquent pour les très grosses écoles.</li>
