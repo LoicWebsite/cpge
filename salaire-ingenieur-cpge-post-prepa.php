@@ -15,7 +15,7 @@
     <script src="js/salaireEcole.js?v=<?php echo filemtime(__DIR__ . '/js/salaireEcole.js'); ?>"></script>
     <style>
       th, td { font-size: 100%; }
-      #tab-ecole .form-label { color: #808080; font-size: 1rem; }
+      #tab-ecole .form-label, #tab-classement .form-label { color: #808080; font-size: 1rem; }
       #zone-tableau { overflow-x: auto; }
       #zone-tableau table { width: 100%; }
       .legende-couleur { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
@@ -40,7 +40,7 @@
 
     <header class="container">
       <h1 class="h3"><i class="bi bi-cash-stack"></i>&nbsp;&nbsp;&nbsp;Salaires des diplômés des écoles d'ingénieurs<br>
-        <small>de 12 à 30 mois après la diplomation</small>
+        <small>de 6 à 30 mois après la diplomation</small>
       </h1>
       <br>
 
@@ -56,7 +56,7 @@
           qui mesure l'insertion professionnelle des diplômés de l'enseignement supérieur <small>(source : <a href="https://data.enseignementsup-recherche.gouv.fr/explore/assets/fr-esr-insersup/" target="_blank" rel="noopener">InserSup – data.gouv.fr</a>)</small>.
           <br>
           Les salaires sont exprimés en <strong>salaire mensuel net en équivalent temps plein (ETP)</strong>,
-          mesurés à <strong>12, 18, 24 et 30 mois</strong> après l'obtention du diplôme. Les rémunérations proviennent des déclarations sociales des emloyeurs (DSN) et sont donc fiables (ils ne proviennent pas d'une enquête).
+          mesurés à <strong>6, 12, 18, 24 et 30 mois</strong> après l'obtention du diplôme. Les rémunérations proviennent des déclarations sociales des emloyeurs (DSN) et sont donc fiables (ils ne proviennent pas d'une enquête).
           Il s'agit des salaires nets en France, incluant les éventuelles primes.<br><br>
           Trois indicateurs sont affichés :
         </p>
@@ -68,7 +68,7 @@
         <p>
           Notes : 
           <ul>
-            <li>Seules les promotions pour lesquelles au moins une donnée est disponible sont affichées.</li>
+            <li>Les données peuvent être indisponibles pour certaines promotions ou certains horizons.</li>
             <li>Les écoles intégrées aux université (comme par exemple les Polytech) apparaissent sous le nom de leur université (exemple Université de la Réunion pour ESIROI ou Université de Rennes pour Polytech Rennes).</li>
             <li>Les écoles sont listées par leur nom entier et non par leur sigle (exemple Institut National des Sciences Appliquées de Lyon et pas INSA Lyon).</li> 
           </ul>
@@ -154,28 +154,31 @@
         <!-- ── Onglet 2 : Classement ── -->
         <div class="tab-pane fade show active" id="tab-classement" role="tabpanel">
 
-          <div class="row mb-4">
-            <div class="col-md-1"></div>
-            <div class="col-md-3">
-              <label for="select-promotion" class="form-label fw-bold">Promotion</label>
+          <section class="border bg-light rounded p-3 p-md-4 mb-4" aria-labelledby="titre-criteres-classement">
+            <h2 id="titre-criteres-classement" class="h5 text-start mb-3">Critères de recherche</h2>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="d-flex align-items-center gap-2">
+                  <label for="select-promotion" class="form-label mb-0">Promotion&nbsp;:</label>
+                  <select id="select-promotion" class="form-select">
+                    <option value="">-- Toutes --</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex align-items-center gap-2">
+                  <label for="select-horizon" class="form-label mb-0">Horizon&nbsp;:</label>
+                  <select id="select-horizon" class="form-select">
+                    <option value="6" selected>6 mois</option>
+                    <option value="12">12 mois</option>
+                    <option value="18">18 mois</option>
+                    <option value="24">24 mois</option>
+                    <option value="30">30 mois</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div class="col-md-3">
-              <select id="select-promotion" class="form-select">
-                <option value="">-- Toutes --</option>
-              </select>
-            </div>
-            <div class="col-md-2">
-              <label for="select-horizon" class="form-label fw-bold">Horizon</label>
-            </div>
-            <div class="col-md-2">
-              <select id="select-horizon" class="form-select">
-                <option value="12">12 mois</option>
-                <option value="18">18 mois</option>
-                <option value="24">24 mois</option>
-                <option value="30">30 mois</option>
-              </select>
-            </div>
-          </div>
+          </section>
 
           <!-- Spinner classement -->
           <div id="zone-chargement-classement" class="text-center my-4" style="display:none;">
@@ -411,7 +414,7 @@
       //
       // Construit un graphique Chart.js de type 'line'.
       // data : tableau de lignes SQL, une par promotion.
-      // Chaque promotion devient une courbe de 4 points (12/18/24/30 mois)
+      // Chaque promotion devient une courbe de 5 points (6/12/18/24/30 mois)
       // représentant la médiane.
       //
       // spanGaps:false  → la courbe s'interrompt si une valeur est null
@@ -442,7 +445,7 @@
           lienTitre: ecole ? { label: etab, href: urlFicheEcole(ecole, 'admissions') } : null,
           ongletDestination: 'admissions',
           ecole: ecole,
-          csvHeaders: 'promotion;indicateur;12 mois;18 mois;24 mois;30 mois',
+          csvHeaders: 'promotion;indicateur;6 mois;12 mois;18 mois;24 mois;30 mois',
           lienLigne: true
         });
         afficher('#zone-tableau');
@@ -496,8 +499,8 @@
       // ══════════════════════════════════════════════════════════════════
 
       // Remplissage de la liste des promotions, puis chargement immédiat du
-      // classement par défaut (toutes promos, horizon 12 mois)
-      fetch('php/ajax/load_salaire.php?etablissement=__promotions__')
+      // classement par défaut (dernière promotion avec salaire à 6 mois).
+      fetch('php/ajax/load_salaire.php?etablissement=__promotions__&avec_disponibilite=1')
         .then(function (r) {
           return r.json().then(function (payload) {
             if (!r.ok) {
@@ -507,10 +510,11 @@
             return payload;
           });
         })
-        .then(function (liste) {
-          if (!Array.isArray(liste)) {
+        .then(function (donnees) {
+          if (!donnees || !Array.isArray(donnees.promotions) || !Array.isArray(donnees.avec_salaire_6)) {
             throw new Error('Format de réponse invalide pour la liste des promotions.');
           }
+          var liste = donnees.promotions;
           var sel = document.getElementById('select-promotion');
           liste.forEach(function (p) {
             var opt = document.createElement('option');
@@ -518,15 +522,13 @@
             opt.textContent = p;
             sel.appendChild(opt);
           });
-          // Sélectionner par défaut l'année la plus récente (premier élément, tri DESC)
-          if (liste.length > 0) {
-            sel.value = liste[0];
+          if (donnees.avec_salaire_6.length > 0) {
+            sel.value = donnees.avec_salaire_6[0];
           }
           if (parametresNavigation.get('promotion') === 'toutes') sel.value = '';
           else if (liste.map(String).includes(parametresNavigation.get('promotion'))) sel.value = parametresNavigation.get('promotion');
           var horizon = parametresNavigation.get('horizon');
-          if (['12', '18', '24', '30'].includes(horizon)) document.getElementById('select-horizon').value = horizon;
-          // Charger le classement avec l'année la plus récente
+          if (['6', '12', '18', '24', '30'].includes(horizon)) document.getElementById('select-horizon').value = horizon;
           chargerClassement();
         })
         .catch(function (err) {
@@ -569,7 +571,8 @@
           .then(function (data) {
             document.getElementById('zone-chargement-classement').style.display = 'none';
             if (!Array.isArray(data) || data.length === 0) {
-              document.getElementById('zone-erreur-classement').textContent = 'Aucune donnée disponible.';
+              document.getElementById('zone-erreur-classement').textContent =
+                'Aucune donnée disponible pour cette sélection. Veuillez choisir une autre promotion ou un autre horizon.';
               document.getElementById('zone-erreur-classement').style.display = '';
               return;
             }

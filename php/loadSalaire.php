@@ -34,8 +34,7 @@
  *   La table étant désormais petite (~4 400 lignes), la méthode principale est
  *   de recharger en local (python/load_salaire.py) puis d'exporter/importer le
  *   dump SQL en production via phpMyAdmin. Ce script reste une alternative si
- *   l'import phpMyAdmin n'est pas praticable. Puis retirer l'année concernée du
- *   NOT IN dans load_salaire.php.
+ *   l'import phpMyAdmin n'est pas praticable.
  *
  * COMPATIBILITÉ : MySQL 5.5+ (pas de fonctions JSON requises)
  */

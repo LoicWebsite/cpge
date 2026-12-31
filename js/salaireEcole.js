@@ -36,7 +36,7 @@
     var datasets = data.map(function (row, i) {
       return {
         label: row.promotion,
-        data: [arrondir(row.med_12), arrondir(row.med_18), arrondir(row.med_24), arrondir(row.med_30)],
+        data: [arrondir(row.med_6), arrondir(row.med_12), arrondir(row.med_18), arrondir(row.med_24), arrondir(row.med_30)],
         borderColor: couleurs[i % couleurs.length],
         backgroundColor: couleurs[i % couleurs.length] + '33',
         borderWidth: 2,
@@ -48,7 +48,7 @@
     });
     return new Chart(canvas.getContext('2d'), {
       type: 'line',
-      data: { labels: ['12 mois', '18 mois', '24 mois', '30 mois'], datasets: datasets },
+      data: { labels: ['6 mois', '12 mois', '18 mois', '24 mois', '30 mois'], datasets: datasets },
       options: {
         responsive: true,
         interaction: { mode: 'index', intersect: false },
@@ -104,7 +104,7 @@
       html += 'data-csv-headers="' + echapper(options.csvHeaders) + '"><i class="bi bi-download"></i> csv</button>';
     }
     html += '</small></caption>';
-    html += '<thead class="text-center"><tr><th>Promotion</th><th>Indicateur</th><th>12 mois</th><th>18 mois</th><th>24 mois</th><th>30 mois</th></tr></thead><tbody>';
+    html += '<thead class="text-center"><tr><th>Promotion</th><th>Indicateur</th><th>6 mois</th><th>12 mois</th><th>18 mois</th><th>24 mois</th><th>30 mois</th></tr></thead><tbody>';
     data.forEach(function (row) {
       /** Formate une cellule monétaire et affiche n/d pour une valeur absente. */
       function cellule(v) {
@@ -115,9 +115,9 @@
         ? ' data-ecole="' + echapper(options.ecole) + '" data-onglet="' + echapper(options.ongletDestination || '') +
           '" ondblclick="ouvrirFicheEcole(this.dataset.ecole, this.dataset.onglet)" style="cursor:pointer"'
         : '';
-      html += '<tr' + attributsEcole + '><td rowspan="3" class="align-middle text-center fw-bold">' + echapper(row.promotion) + '</td><td>1er quartile (Q1)</td>' + cellule(row.q1_12) + cellule(row.q1_18) + cellule(row.q1_24) + cellule(row.q1_30) + '</tr>';
-      html += '<tr><td><strong>Médiane</strong></td>' + cellule(row.med_12) + cellule(row.med_18) + cellule(row.med_24) + cellule(row.med_30) + '</tr>';
-      html += '<tr><td>3e quartile (Q3)</td>' + cellule(row.q3_12) + cellule(row.q3_18) + cellule(row.q3_24) + cellule(row.q3_30) + '</tr>';
+      html += '<tr' + attributsEcole + '><td rowspan="3" class="align-middle text-center fw-bold">' + echapper(row.promotion) + '</td><td>1er quartile (Q1)</td>' + cellule(row.q1_6) + cellule(row.q1_12) + cellule(row.q1_18) + cellule(row.q1_24) + cellule(row.q1_30) + '</tr>';
+      html += '<tr><td><strong>Médiane</strong></td>' + cellule(row.med_6) + cellule(row.med_12) + cellule(row.med_18) + cellule(row.med_24) + cellule(row.med_30) + '</tr>';
+      html += '<tr><td>3e quartile (Q3)</td>' + cellule(row.q3_6) + cellule(row.q3_12) + cellule(row.q3_18) + cellule(row.q3_24) + cellule(row.q3_30) + '</tr>';
     });
     conteneur.innerHTML = html + '</tbody></table>';
     if (options.csvHeaders) {

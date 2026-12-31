@@ -53,7 +53,6 @@ if ($etablissement === '') {
 //   - genre = 'ensemble'
 //   - regime_inscription = 'ensemble'
 //   - promo_annee IS NOT NULL : exclut les lignes cumul 2 ans (ex. ["2021","2022"])
-//   - promo_annee NOT IN ('2023','2024') : données incomplètes (salaires non encore publiés)
 //   - uo_lib != 'National' : exclut la ligne agrégat national
 //
 // Exception : les groupes multi-formations (Institut Mines-Télécom, etc.) ont
@@ -85,11 +84,8 @@ if ($etablissement === '') {
 //         AND regime_inscription = 'ensemble' AND uo_lib != 'National'
 //       GROUP BY promo_annee ORDER BY promo_annee;
 //
-//  3. Pour chaque nouvelle année avec ok_12 > 0, la retirer du NOT IN ci-dessous.
-//     Exemple : si 2023 est disponible → AND promo_annee NOT IN ('2024')
-//
-//  Aucune autre modification n'est nécessaire : les onglets et graphiques
-//  s'adaptent automatiquement aux données retournées.
+//  Les promotions restent sélectionnables même si certains horizons ne sont
+//  pas encore publiés ; le classement indique alors qu'aucune donnée n'existe.
 // ──────────────────────────────────────────────────────────────────────────────
 $ANNEE_PROMO = "promo_annee";
 $BASE_FILTER = "type_diplome = 'Formation ingénieur'
@@ -99,7 +95,6 @@ $BASE_FILTER = "type_diplome = 'Formation ingénieur'
                 AND genre = 'ensemble'
                 AND regime_inscription = 'ensemble'
                 AND promo_annee IS NOT NULL
-                AND promo_annee NOT IN ('2023','2024')
                 AND Salaire.uo_lib != 'National'";
 
 // ──────────────────────────────────────────────────────────────────────────────
@@ -191,19 +186,27 @@ try {
     }
 
     // ──────────────────────────────────────────────────────────────────────
-    // __promotions__ : liste des années de promotion disponibles
+    // __promotions__ : liste des années, avec disponibilité à 6 mois sur demande
     // ──────────────────────────────────────────────────────────────────────
     if ($etablissement === '__promotions__') {
-        $sql = "SELECT DISTINCT $ANNEE_PROMO AS promo
+        $sql = "SELECT $ANNEE_PROMO AS promo,
+                       MAX(CASE WHEN salaire_q2_6 > 0 THEN 1 ELSE 0 END) AS salaire_6_disponible
                 FROM Salaire
                 WHERE $BASE_FILTER
+                GROUP BY $ANNEE_PROMO
                 ORDER BY promo DESC";
         $result = $db->query($sql);
         $liste = [];
+        $avecSalaire6 = [];
         while ($row = $result->fetch(PDO::FETCH_ASSOC)) {
             $liste[] = $row['promo'];
+            if ((int)$row['salaire_6_disponible'] === 1) {
+                $avecSalaire6[] = $row['promo'];
+            }
         }
-        echo json_encode($liste);
+        echo json_encode(isset($_GET['avec_disponibilite']) && $_GET['avec_disponibilite'] === '1'
+            ? ['promotions' => $liste, 'avec_salaire_6' => $avecSalaire6]
+            : $liste);
         exit;
     }
 
@@ -211,7 +214,7 @@ try {
     // __classement__ : toutes les écoles classées par salaire médian
     //
     // Paramètres GET supplémentaires :
-    //   horizon   — délai en mois : '12' (défaut), '18', '24' ou '30'
+    //   horizon   — délai en mois : '6', '12' (défaut), '18', '24' ou '30'
     //   promotion — année de promotion (optionnel ; si absent → toutes promos)
     //
     // Note : dans Salaire, salaire_q2_X est la médiane (Q2 = 50e percentile).
@@ -223,7 +226,7 @@ try {
         $horizon   = isset($_GET['horizon'])   ? trim($_GET['horizon'])   : '12';
 
         // Whitelist : évite l'injection SQL dans le nom de colonne
-        $horizonsValides = ['12', '18', '24', '30'];
+        $horizonsValides = ['6', '12', '18', '24', '30'];
         if (!in_array($horizon, $horizonsValides, true)) {
             http_response_code(400);
             echo json_encode(['error' => 'Horizon invalide']);
@@ -311,7 +314,7 @@ try {
     // Requête principale : données Q1 / médiane / Q3 pour un établissement
     //
     // Résultats groupés par promo (une ligne = une année de promotion).
-    // Les 4 horizons (12/18/24/30 mois) sont calculés en colonnes.
+    // Les 5 horizons (6/12/18/24/30 mois) sont calculés en colonnes.
     //
     // Paramètre GET 'col' :
     //   'uo_lib' (défaut) → filtre sur `uo_lib` (écoles simples)
@@ -329,14 +332,17 @@ try {
     $sql = "SELECT
                 $ANNEE_PROMO                                               AS promotion,
                 MAX(EcoleSalaire.Ecole)                                      AS ecole,
+                AVG(NULLIF(NULLIF(salaire_q2_6, 'nd'), ''))                AS med_6,
                 AVG(NULLIF(NULLIF(salaire_q2_12, 'nd'), ''))               AS med_12,
                 AVG(NULLIF(NULLIF(salaire_q2_18, 'nd'), ''))               AS med_18,
                 AVG(NULLIF(NULLIF(salaire_q2_24, 'nd'), ''))               AS med_24,
                 AVG(NULLIF(NULLIF(salaire_q2_30, 'nd'), ''))               AS med_30,
+                AVG(NULLIF(NULLIF(salaire_q1_6, 'nd'), ''))                AS q1_6,
                 AVG(NULLIF(NULLIF(salaire_q1_12, 'nd'), ''))               AS q1_12,
                 AVG(NULLIF(NULLIF(salaire_q1_18, 'nd'), ''))               AS q1_18,
                 AVG(NULLIF(NULLIF(salaire_q1_24, 'nd'), ''))               AS q1_24,
                 AVG(NULLIF(NULLIF(salaire_q1_30, 'nd'), ''))               AS q1_30,
+                AVG(NULLIF(NULLIF(salaire_q3_6, 'nd'), ''))                AS q3_6,
                 AVG(NULLIF(NULLIF(salaire_q3_12, 'nd'), ''))               AS q3_12,
                 AVG(NULLIF(NULLIF(salaire_q3_18, 'nd'), ''))               AS q3_18,
                 AVG(NULLIF(NULLIF(salaire_q3_24, 'nd'), ''))               AS q3_24,
@@ -348,7 +354,7 @@ try {
             WHERE $filterColumn = :valeur
               AND $BASE_FILTER
             GROUP BY $ANNEE_PROMO
-            HAVING med_12 IS NOT NULL OR med_18 IS NOT NULL OR med_24 IS NOT NULL OR med_30 IS NOT NULL
+            HAVING med_6 IS NOT NULL OR med_12 IS NOT NULL OR med_18 IS NOT NULL OR med_24 IS NOT NULL OR med_30 IS NOT NULL
             ORDER BY $ANNEE_PROMO DESC";
 
     $stmt = $db->prepare($sql);

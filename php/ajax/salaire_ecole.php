@@ -5,7 +5,7 @@
  * Appelé par php/detail.php, via le JavaScript chargé à l'ouverture de
  * l'onglet Salaire. Il reçoit le nom canonique Ecole, retrouve les couples
  * EcoleSalaire correspondants, puis agrège Salaire par promotion. Il renvoie
- * du JSON avec les médianes, Q1, Q3 et les quatre horizons disponibles.
+ * du JSON avec les médianes, Q1, Q3 et les cinq horizons disponibles.
  * Les lignes de plusieurs rattachements sont volontairement regroupées par
  * promotion, comme sur la page principale des salaires.
  */
@@ -29,7 +29,6 @@ $BASE_FILTER = "Salaire.type_diplome = 'Formation ingénieur'
                 AND Salaire.genre = 'ensemble'
                 AND Salaire.regime_inscription = 'ensemble'
                 AND Salaire.promo_annee IS NOT NULL
-                AND Salaire.promo_annee NOT IN ('2023','2024')
                 AND Salaire.uo_lib != 'National'";
 
 // La requête utilise EcoleSalaire comme pont stable entre le référentiel Ecole
@@ -38,14 +37,17 @@ try {
     $db = openDatabase();
     $sql = "SELECT
                 Salaire.promo_annee AS promotion,
+                AVG(NULLIF(NULLIF(Salaire.salaire_q2_6, 'nd'), '')) AS med_6,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q2_12, 'nd'), '')) AS med_12,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q2_18, 'nd'), '')) AS med_18,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q2_24, 'nd'), '')) AS med_24,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q2_30, 'nd'), '')) AS med_30,
+                AVG(NULLIF(NULLIF(Salaire.salaire_q1_6, 'nd'), '')) AS q1_6,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q1_12, 'nd'), '')) AS q1_12,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q1_18, 'nd'), '')) AS q1_18,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q1_24, 'nd'), '')) AS q1_24,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q1_30, 'nd'), '')) AS q1_30,
+                AVG(NULLIF(NULLIF(Salaire.salaire_q3_6, 'nd'), '')) AS q3_6,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q3_12, 'nd'), '')) AS q3_12,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q3_18, 'nd'), '')) AS q3_18,
                 AVG(NULLIF(NULLIF(Salaire.salaire_q3_24, 'nd'), '')) AS q3_24,
@@ -59,7 +61,7 @@ try {
                AND EcoleSalaire.Ecole = :ecole
             WHERE $BASE_FILTER
             GROUP BY Salaire.promo_annee
-            HAVING med_12 IS NOT NULL OR med_18 IS NOT NULL OR med_24 IS NOT NULL OR med_30 IS NOT NULL
+            HAVING med_6 IS NOT NULL OR med_12 IS NOT NULL OR med_18 IS NOT NULL OR med_24 IS NOT NULL OR med_30 IS NOT NULL
             ORDER BY Salaire.promo_annee DESC";
 
     $stmt = $db->prepare($sql);

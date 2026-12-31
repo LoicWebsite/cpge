@@ -238,7 +238,6 @@ function chargerSalaireReference(PDO $db, string $ecole): ?array {
 			  AND Salaire.genre = 'ensemble'
 			  AND Salaire.regime_inscription = 'ensemble'
 			  AND Salaire.promo_annee IS NOT NULL
-			  AND Salaire.promo_annee NOT IN ('2023','2024')
 			  AND Salaire.uo_lib <> 'National'
 			GROUP BY Salaire.promo_annee
 			HAVING mediane IS NOT NULL AND mediane > 0

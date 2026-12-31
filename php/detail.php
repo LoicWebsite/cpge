@@ -99,9 +99,9 @@
 			  AND Salaire.obtention_diplome = 'diplômé'
 			  AND Salaire.nationalite = 'ensemble' AND Salaire.genre = 'ensemble'
 			  AND Salaire.regime_inscription = 'ensemble'
-			  AND Salaire.promo_annee IS NOT NULL AND Salaire.promo_annee NOT IN ('2023','2024')
+			  AND Salaire.promo_annee IS NOT NULL
 			  AND Salaire.uo_lib <> 'National'
-			  AND (Salaire.salaire_q2_12 > 0 OR Salaire.salaire_q2_18 > 0 OR Salaire.salaire_q2_24 > 0 OR Salaire.salaire_q2_30 > 0)
+			  AND (Salaire.salaire_q2_6 > 0 OR Salaire.salaire_q2_12 > 0 OR Salaire.salaire_q2_18 > 0 OR Salaire.salaire_q2_24 > 0 OR Salaire.salaire_q2_30 > 0)
 			LIMIT 1");
 		$stmtSalaires->execute([':ecole' => $ecoleCanonique]);
 		$hasSalaires = (bool) $stmtSalaires->fetchColumn();
